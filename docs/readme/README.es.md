@@ -43,7 +43,7 @@ Cada dos horas, también lee los pull requests abiertos y deja una reseña corta
 
 ### Un trabajo pequeño a la vez
 
-Catorce trabajos, uno tras otro. Seguridad, calidad, bugs, legibilidad, limpieza, mantenibilidad, rendimiento, convenciones, arquitectura, deriva, docs, pruebas de humo e issues. Cada uno tiene al agente entero para un solo trabajo y nada más.
+Quince trabajos, uno tras otro. Seguridad, calidad, bugs, legibilidad, limpieza, mantenibilidad, rendimiento, convenciones, arquitectura, deriva, docs, pruebas de humo, issues y simplificación. Cada uno tiene al agente entero para un solo trabajo y nada más.
 
 [Los trabajos →](#los-trabajos)
 
@@ -152,6 +152,7 @@ Pulsa `c` en cualquier trabajo y la consola vuelve a abrir la transcripción de 
 | `docs`                 | Guías que dicen algo que el código ya no hace. Corrige solo lo que es falso. |
 | `smoke-tests`          | Unas pocas pruebas tranquilas que comprueban que la app aún abre. Normalmente no hace nada. |
 | `issues`               | Un issue de GitHub pequeño y claro. Deja los fáciles para gente nueva.     |
+| `simplify`             | Un barrido de todo el repo en busca de código que sobra. Lo borra y lo aplana. Mismo comportamiento. Va al final. |
 | `review`               | Lee los pull requests abiertos cada dos horas. Callado a menos que encuentre algo. |
 
 Cada trabajo sigue las mismas reglas. Están en [`jobs/_common.md`](../../jobs/_common.md). En resumen:

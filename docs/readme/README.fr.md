@@ -43,7 +43,7 @@ Toutes les deux heures, il lit aussi les pull requests ouvertes et laisse une co
 
 ### Une petite tâche à la fois
 
-Quatorze jobs, lancés l'un après l'autre. Sécurité, qualité, bugs, lisibilité, propreté, maintenabilité, performance, conventions, architecture, dérive, docs, tests de fumée et issues. Chacun a l'agent entier pour un seul job et rien d'autre.
+Quinze jobs, lancés l'un après l'autre. Sécurité, qualité, bugs, lisibilité, propreté, maintenabilité, performance, conventions, architecture, dérive, docs, tests de fumée, issues et simplification. Chacun a l'agent entier pour un seul job et rien d'autre.
 
 [Les jobs →](#les-jobs)
 
@@ -152,6 +152,7 @@ Appuyez sur `c` sur n'importe quel job et la console rouvre la transcription de 
 | `docs`                 | Les guides qui disent ce que le code ne fait plus. Corrige seulement ce qui est faux. |
 | `smoke-tests`          | Quelques tests calmes qui vérifient que l'app s'ouvre encore. Souvent ne fait rien. |
 | `issues`               | Une petite issue GitHub claire. Laisse les faciles aux nouveaux.                    |
+| `simplify`             | Un passage sur tout le repo pour le code dont rien n'a besoin. Il le supprime et l'aplatit. Même comportement. Passe en dernier. |
 | `review`               | Lit les pull requests ouvertes toutes les deux heures. Silencieux sauf s'il trouve. |
 
 Chaque job suit les mêmes règles. Elles sont dans [`jobs/_common.md`](../../jobs/_common.md). En bref :
