@@ -153,7 +153,8 @@ Nightshift 是一个在夜里干活的小帮手。
 | `smoke-tests`          | 几个安静的测试，检查应用还能打开。通常什么也不做。                         |
 | `issues`               | 一个小而清楚的 GitHub issue。简单的留给新人。                              |
 | `simplify`             | 扫一遍整个仓库，找出没人需要的代码，删掉、拍平。行为不变。最后一个跑。 |
-| `review`               | 每两小时读一遍打开的 pull request。没发现问题时不出声。                    |
+| `review`               | 每 10 分钟读一遍打开的 pull request。没发现问题时不出声。                    |
+| `address`              | 每两小时修一遍值得修的评审意见，推到 PR 上。一次一个 PR。 |
 
 每个任务都遵守同样的规则。规则写在 [`jobs/_common.md`](../../jobs/_common.md) 里。简单说：
 

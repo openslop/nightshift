@@ -153,7 +153,8 @@ Aperte `c` em qualquer trabalho e o console reabre a transcrição daquela noite
 | `smoke-tests`          | Alguns testes calmos que checam se o app ainda abre. Normalmente não faz nada.     |
 | `issues`               | Uma issue do GitHub pequena e clara. Deixa as fáceis para quem está chegando.      |
 | `simplify`             | Uma varredura do repo inteiro atrás de código que ninguém usa. Apaga e achata. Mesmo comportamento. Roda por último. |
-| `review`               | Lê pull requests abertos a cada duas horas. Fica quieto, a não ser que encontre algo. |
+| `review`               | Lê pull requests abertos a cada 10 minutos. Fica quieto, a não ser que encontre algo. |
+| `address`              | A cada duas horas, corrige o feedback de revisão que vale a pena e envia para o PR. Um PR por vez. |
 
 Todo trabalho segue as mesmas regras. Elas estão em [`jobs/_common.md`](../../jobs/_common.md). Em resumo:
 
