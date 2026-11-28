@@ -139,7 +139,7 @@ Pulsa `c` en cualquier trabajo y la consola vuelve a abrir la transcripción de 
 | Trabajo                | Qué busca                                                                  |
 | ---------------------- | -------------------------------------------------------------------------- |
 | `security`             | Agujeros reales que alguien malintencionado podría usar. No preocupaciones de "quizás algún día". |
-| `quality`              | Un boletín semanal de todo el repositorio. Arregla el peor problema que encontró. |
+| `quality`              | Un boletín nocturno de todo el repositorio. Arregla el peor problema que encontró. |
 | `bugs`                 | Bugs que un usuario notaría. Solo los claros.                              |
 | `readability`          | Nombres que no dicen nada. Código que hay que leer dos veces. Menos líneas, no más. |
 | `cleanliness`          | Un módulo enredado, reconstruido de forma idiomática. Mismo comportamiento, misma velocidad. |
@@ -160,6 +160,7 @@ Cada trabajo sigue las mismas reglas. Están en [`jobs/_common.md`](../../jobs/_
 
 - Lee primero las guías propias del repo. Ellas mandan.
 - Lee lo que dijo el dueño en pull requests pasados. Aprende su gusto.
+- Empieza de cero cada noche. Nunca confía en el veredicto de una corrida anterior; solo cuentan las decisiones del dueño.
 - Nunca toca un archivo que toque el pull request abierto de otra persona.
 - Corre las comprobaciones del repo. Arregla lo que se rompa.
 - Abre un pull request, o dice por qué no. Nunca sube a la rama main.

@@ -25,6 +25,17 @@ Put clones, diffs, and notes you throw away in `$TMPDIR`. Never write them to `/
 2. Read the repo's guide files if they exist: `CLAUDE.md`, `AGENTS.md`, `CONVENTIONS.md`, `CONTRIBUTING.md`. Follow them. They win over these job files.
 3. Read what `OWNER` said on recent closed PRs. Run `gh pr list --repo $REPO_SLUG --state closed --limit 10`, then `gh pr view N --comments` on a few. A PR that was closed but not merged tells you what not to do again.
 
+## Fresh eyes every run (never break this)
+
+Every run starts from zero, as if no run came before it.
+
+- Read tonight's code yourself, across the whole scope your job names. Never skip a file, a module or a finding because an earlier run called it clean, a no-op, a near-miss, too small, or skipped. That holds for any earlier run: yours, another job's, or the same job last night. It does not matter whether the note sits in a ledger, a memory file, or a PR body.
+- Never write a note that tells a later run what is clean, what to skip, or what to read next. Do not save run notes to your agent's memory. If you find such a note, ignore it.
+- Only two things carry over between runs:
+  - The owner's decisions: closed unmerged PRs, `OWNER`'s review comments, the guide files, and ledger lines that record an owner decision. Such a line must cite the PR, comment or issue where the owner made it.
+  - Work in flight: `shipped #N` and `blocked: PR #N`, so you never redo a fix that has already shipped or is waiting in review.
+- A ledger records owner decisions and shipped work, never your own verdicts. Put a skip and its reason in tonight's report, not in the ledger.
+
 ## Stay out of other people's way (never break this)
 
 Your PR must never merge-conflict with an open PR. Touching the same files is fine.

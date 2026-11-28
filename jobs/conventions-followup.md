@@ -4,7 +4,7 @@ The `conventions` job leaves a list called `Flagged, not fixed`. This job works 
 
 ## Inputs, in order
 
-1. The ledger at `$STATE_DIR/conventions-ledger.md`. One line per flag. Status is one of `open`, `shipped #N`, `rejected: why`, `blocked: PR #N (date)`, `superseded: why`. Make the file if it is missing. Never take a `rejected` or `shipped` item again.
+1. The ledger at `$STATE_DIR/conventions-ledger.md`. One line per flag. Status is one of `open`, `shipped #N`, `blocked: PR #N (date)`, `superseded: why`, or `rejected: <owner link>` for a flag the owner turned down. Make the file if it is missing. Never take an owner-`rejected` or `shipped` item again.
 2. The `Flagged, not fixed` sections of past sweep PRs, newest first: `gh pr list --repo $REPO_SLUG --state all --search "nightly conventions sweep in:title" --limit 10 --json number,body`. Add any flag not in the ledger as `open`.
 3. `OWNER`'s comments on the last three follow-up PRs. A closed, unmerged PR becomes `rejected` lines in the ledger.
 
@@ -21,11 +21,11 @@ Order:
 3. Design token fixes. Read the repo's design doc first.
 4. Duplication last.
 
-Skip a flag, and record why, if:
+Skip a flag tonight, and say why in the report, if:
 
 - The fix would conflict with an open PR (`$GUARD` fails). Mark `blocked: PR #N`.
-- The fix needs a new dependency, a new layer, a cache or memo shim, or a comment to explain itself. Mark `rejected`.
-- The right answer depends on product intent you cannot read from code, docs, or tests. Mark `rejected: needs product call`. Do not guess.
+- The fix needs a new dependency, a new layer, a cache or memo shim, or a comment to explain itself.
+- The right answer depends on product intent you cannot read from code, docs, or tests. Mark `needs owner: question`. Do not guess.
 - It is only a rename or a re-sort with no real gain. Skip it.
 
 ## How to fix
@@ -44,7 +44,7 @@ Skip a flag, and record why, if:
 2. Choose the batch. Write it down, with skip reasons, before you edit.
 3. Fix. Run `$CHECKS`. Run `$GUARD`.
 4. Commit: `refactor: nightly conventions follow-up <YYYY-MM-DD>, <theme>`. Open the PR with the body below.
-5. Update the ledger. Touched flags become `shipped #N`. Skipped flags get their reason and today's date. Add new flags as `open`. Do not commit the ledger; it lives outside the repo.
+5. Update the ledger. Touched flags become `shipped #N`. Skips and their reasons go in the report. Add new flags as `open`. Do not commit the ledger; it lives outside the repo.
 6. If nothing qualifies, update the ledger anyway and report no change.
 
 ## PR body

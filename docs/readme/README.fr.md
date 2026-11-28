@@ -139,7 +139,7 @@ Appuyez sur `c` sur n'importe quel job et la console rouvre la transcription de 
 | Job                    | Ce qu'il cherche                                                                    |
 | ---------------------- | ----------------------------------------------------------------------------------- |
 | `security`             | De vraies failles qu'un attaquant pourrait utiliser. Pas des « peut-être un jour ».  |
-| `quality`              | Un bulletin hebdomadaire pour tout le dépôt. Corrige le pire problème qu'il a trouvé. |
+| `quality`              | Un bulletin nocturne pour tout le dépôt. Corrige le pire problème qu'il a trouvé. |
 | `bugs`                 | Des bugs qu'un utilisateur remarquerait. Seulement les évidents.                    |
 | `readability`          | Des noms qui ne disent rien. Du code qu'il faut relire. Moins de lignes, pas plus.  |
 | `cleanliness`          | Un module emmêlé, reconstruit de façon idiomatique. Même comportement, même vitesse. |
@@ -160,6 +160,7 @@ Chaque job suit les mêmes règles. Elles sont dans [`jobs/_common.md`](../../jo
 
 - Lire d'abord les fichiers de guide du dépôt. Ils ont le dernier mot.
 - Lire ce que le propriétaire a dit sur les pull requests passées. Apprendre ses goûts.
+- Repartir de zéro chaque nuit. Ne jamais se fier au verdict d'un passage précédent ; seules les décisions du propriétaire comptent.
 - Ne jamais toucher un fichier qu'une pull request ouverte de quelqu'un d'autre touche.
 - Lancer les vérifications du dépôt. Corriger ce qui casse.
 - Ouvrir une pull request, ou dire pourquoi non. Ne jamais pousser sur la branche principale.
