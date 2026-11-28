@@ -17,6 +17,9 @@ log() { local f=$1; shift; echo "[$(date '+%F %T')] $*" >>"$f"; }
 # The words an agent says when it has run out of usage.
 : "${FALLBACK_ON:=reached your .*limit|usage limit|quota exceeded|rate limit}"
 
+# Print mode stops background subagents 10m after the last turn and exits without a PR; the job timeout bounds the run instead.
+export CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0
+
 # run_once <timeout> <agent command> <prompt>
 # /tmp is RAM on many systems, and agents leave whole repo copies in it, so each run gets scratch space on disk.
 run_once() {
