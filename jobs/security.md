@@ -59,11 +59,15 @@ Never re-open a finding the owner `accepted` or `rejected`, or one that `shipped
 
 ## Dependencies (every night)
 
-Check Dependabot alerts and `npm audit`. Note new advisories and whether the vulnerable code is reachable from our use of the package.
+Read every open Dependabot alert (`gh api repos/$REPO_SLUG/dependabot/alerts?state=open`) and `npm audit`. Reachability decides severity, never whether to act: an unreachable advisory is still a vulnerable version in the tree.
+
+- Every alert with a safe upgrade gets fixed tonight, in one dependency PR: bump to the patched version (a direct dependency, a parent that pulls in the fix, or an `overrides` entry), run `$CHECKS`, and list each alert number in the PR body. Do this in addition to the one finding you fix below.
+- An alert with no safe upgrade (a major bump, a breaking parent, a deploy step) becomes a `needs owner:` line that says exactly what the upgrade needs. If an issue tracks it, check whether its blocker is gone and say so.
+- Only the owner dismisses an alert. Never mark one `accepted` yourself.
 
 ## Fix
 
-Pick the worst `open` finding that no open PR already fixes and that needs no product decision. A reachable critical or high dependency advisory with a safe upgrade counts.
+Pick the worst `open` finding that no open PR already fixes and that needs no product decision.
 
 1. Fix the root cause at the boundary: validate and authorize once where input enters, encode where it leaves. Do not patch one call site when the same hole is open at others.
 2. Add a test that runs the attack and fails without the fix.
