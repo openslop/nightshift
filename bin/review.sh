@@ -42,7 +42,7 @@ The repo owner is $OWNER. Do not repeat anything they already said on a PR.
 Read $NIGHTSHIFT_DIR/review/SKILL.md and follow it exactly.
 End with a short report: PRs reviewed, comments posted, anything skipped and why."
 
-run_agent "$REVIEW_TIMEOUT" "$REVIEW_AGENT" "$PROMPT" >>"$LOG" 2>&1
+run_agent "$REVIEW_TIMEOUT" "$REVIEW_AGENT" "$PROMPT" "$REVIEW_AGENT_FALLBACK" >>"$LOG" 2>&1
 RC=$?
 if [ "$RC" -ne 0 ]; then
   log "$LOG" "ERROR: review exited $RC (124 = timeout). ledger not updated. will retry"; exit "$RC"

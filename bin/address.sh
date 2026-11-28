@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Addresses review feedback on open PRs, one PR at a time, in a worktree of its own.
+# Gives every reviewed open PR a full polish pass (feedback, repo rules, review skills), one PR at a time, in a worktree of its own.
 set -u
 . "$(dirname "$0")/lib.sh"
 
@@ -31,7 +31,7 @@ QUERY='query($o:String!,$r:String!){repository(owner:$o,name:$r){pullRequests(st
 OPEN=$(gh api graphql -f query="$QUERY" -f o="$OWNER_NAME" -f r="$NAME" 2>>"$LOG")
 [ -n "$OPEN" ] || { log "$LOG" "ERROR: gh api graphql failed"; exit 1; }
 
-# A PR needs a pass if it was reviewed and has an unresolved thread, or feedback newer than our last pass.
+# A reviewed PR needs a pass when its head moved since our last pass, or it got feedback since then.
 NEED=$(python3 -c '
 import json, sys
 prs = json.loads(sys.argv[1])["data"]["repository"]["pullRequests"]["nodes"]
@@ -40,11 +40,12 @@ for p in prs:
     if p["isCrossRepository"] and not p["maintainerCanModify"]: continue
     if hold and hold in [l["name"] for l in p["labels"]["nodes"]]: continue
     if not p["reviews"]["totalCount"] and not p["reviewThreads"]["nodes"]: continue
-    since = ledger.get(str(p["number"]), "")
+    last = ledger.get(str(p["number"]), {})
+    if isinstance(last, str): last = {"at": last}
     unresolved = any(not t["isResolved"] for t in p["reviewThreads"]["nodes"])
-    fresh = [r["submittedAt"] for r in p["reviews"]["nodes"] if r["body"].strip()]
+    fresh = [r["submittedAt"] for r in p["reviews"]["nodes"]]
     fresh += [c["createdAt"] for c in p["comments"]["nodes"]]
-    if unresolved or any(t > since for t in fresh):
+    if p["headRefOid"] != last.get("sha") or unresolved or any(t > last.get("at", "") for t in fresh):
         print(p["number"], p["headRefName"], p["headRefOid"], p["headRepository"]["nameWithOwner"])
 ' "$OPEN" "$LEDGER" "$HOLD_LABEL")
 
@@ -61,7 +62,7 @@ echo "$NEED" | while read -r n ref sha head_repo; do
     log "$LOG" "skip #$n: $ref is checked out in $REPO_DIR, someone is working on it"; continue
   fi
   # Only one PR at a time: the worktree is reset to the PR's head.
-  if ! { git -C "$TREE" fetch -q origin "pull/$n/head" && git -C "$TREE" checkout -q -f --detach "$sha" && git -C "$TREE" clean -fdq; } >>"$LOG" 2>&1; then
+  if ! { git -C "$TREE" fetch -q origin "pull/$n/head" "$BASE_BRANCH" && git -C "$TREE" checkout -q -f --detach "$sha" && git -C "$TREE" clean -fdq; } >>"$LOG" 2>&1; then
     log "$LOG" "ERROR: could not check out PR #$n; skipped"; continue
   fi
   log "$LOG" "START #$n ($ref at ${sha:0:8})"
@@ -80,11 +81,12 @@ End with a short report: what you addressed, what you skipped and why, the pushe
   ( cd "$TREE" && run_agent "$ADDRESS_TIMEOUT" "$ADDRESS_AGENT" "$PROMPT" "${ADDRESS_AGENT_FALLBACK:-${AGENT_FALLBACK:-}}" ) >>"$LOG" 2>&1
   RC=$?
   if [ "$RC" -ne 0 ]; then log "$LOG" "ERROR: #$n exited $RC (124 = timeout). ledger not updated. will retry"; continue; fi
+  HEAD=$(gh pr view "$n" --repo "$REPO_SLUG" --json headRefOid -q .headRefOid 2>>"$LOG" || echo "$sha")
   python3 -c '
 import json, sys, datetime
 l = json.load(open(sys.argv[1]))
-l[sys.argv[2]] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+l[sys.argv[2]] = {"sha": sys.argv[3], "at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
 json.dump(l, open(sys.argv[1], "w"), indent=2)
-' "$LEDGER" "$n"
+' "$LEDGER" "$n" "$HEAD"
   log "$LOG" "END   #$n"
 done

@@ -46,6 +46,12 @@ AGENT_STDIN=0
 # The reviewer. Same as AGENT unless you set it.
 # REVIEW_AGENT="claude -p --model claude-opus-5-5 --effort max --dangerously-skip-permissions --setting-sources project,local --settings $NIGHTSHIFT_DIR/agent-settings.json --strict-mcp-config --mcp-config $NIGHTSHIFT_DIR/no-mcp.json --max-turns 80"
 
+# Optional. Runs once in place of the agent when the agent has run out of usage. Same session flags, an older model.
+# REVIEW_AGENT_FALLBACK is the same as AGENT_FALLBACK unless you set it.
+# AGENT_FALLBACK="claude -p --model claude-opus-5 --effort max --dangerously-skip-permissions --setting-sources project,local --settings $NIGHTSHIFT_DIR/agent-settings.json --strict-mcp-config --mcp-config $NIGHTSHIFT_DIR/no-mcp.json --max-turns 300"
+# The words that mean your agent has run out. Set this if yours says it differently.
+# FALLBACK_ON="reached your .*limit|usage limit|quota exceeded|rate limit"
+
 # The job that addresses review feedback on open PRs. Same as AGENT unless you set it.
 # ADDRESS_# Claude Code, in a fresh, isolated session: the repo's own guide files only, no memory, hooks, MCP servers or plugins.
 # --mcp-config takes many values, so keep another flag after it: the job text is added at the end.
