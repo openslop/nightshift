@@ -163,6 +163,7 @@ Every job follows the same rules. They are in [`jobs/_common.md`](jobs/_common.m
 - Read the repo's own guide files first. They win.
 - Read what the owner said on past pull requests. Learn their taste.
 - Start fresh every night. Never trust an earlier run's verdict; only the owner's decisions carry over.
+- Store nothing but the owner's feedback, generalized into lessons that apply to a whole class of problem.
 - Never touch a file that someone else's open pull request touches.
 - Run the repo's checks. Fix what breaks.
 - Open a pull request, or say why not. Never push to the main branch.

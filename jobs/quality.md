@@ -1,18 +1,8 @@
 # Job: quality
 
-Grade the whole repo the way a skeptical principal engineer would. Then fix the worst problem the audit found that you can finish tonight. This job never files issues. Its findings live in the ledger.
+Grade the whole repo the way a skeptical principal engineer would. Then fix the worst problem the audit found that you can finish tonight. This job never files issues.
 
 The full audit and one fix run every night.
-
-## The ledger
-
-`$STATE_DIR/quality-ledger.md` is the source of truth. Make it if it is missing. It holds:
-
-- `Last audit: YYYY-MM-DD`.
-- One scorecard line per audit: the date and a grade per dimension.
-- One line per finding: `id | status | summary | file:line`. Status is one of `open`, `shipped #N`, `blocked: PR #N (date)`, `routed: <job>`, or `rejected: <owner link>` for a finding the owner turned down.
-
-Never fix a finding the owner `rejected`, or one that `shipped`, again. Re-confirm every `open` finding before you fix it.
 
 ## Audit (every night)
 
@@ -31,17 +21,17 @@ How:
 1. Run `$CHECKS` and the repo's coverage command if it has one. Note the numbers.
 2. Split the repo by area (domain code, UI, infra and tests, history) and read real code in each. If your agent can run helpers in parallel, give each one an area.
 3. Every finding cites `file:line`. Before you keep a finding, open the file and confirm it yourself. Drop anything you cannot confirm. A wrong finding costs more than a missed one.
-4. Write the scorecard line and the date to the ledger.
+4. Write the scorecard into tonight's report and PR body.
 
-Then record what you found in the ledger, worst first:
+Then rank what you found, worst first:
 
-- Style, naming, docs drift and written-rule breaks belong to other jobs. Mark them `routed: readability`, `routed: docs`, or `routed: conventions`.
-- Every real problem left becomes an `open` line. Never file an issue or comment on one.
-- A finding the owner already turned down (a closed, unmerged PR, or a closed issue) is `rejected`.
+- Style, naming, docs drift and written-rule breaks belong to other jobs. Leave them to those jobs.
+- Every real problem left is a candidate for tonight. Never file an issue or comment on one.
+- Drop a finding the owner already turned down (a closed unmerged PR, a closed issue, or a line in `lessons.md`).
 
 ## Fix (every night)
 
-Fix only findings from your own audits. Pick the worst `open` ledger finding that:
+Fix only findings from tonight's audit. Pick the worst one that:
 
 - no open PR already fixes,
 - needs no file an open PR touches,
@@ -51,12 +41,11 @@ Fix the root cause, not the symptom. Behavior changes are allowed here. Name eac
 
 ## Steps
 
-1. Audit. Then read the ledger for owner decisions and shipped work.
+1. Audit.
 2. Pick the finding. Write down what must keep working before you edit.
 3. Fix it. Add or update tests. Run `$CHECKS`. Run `$GUARD`.
-4. Commit: `fix: nightly quality <YYYY-MM-DD>, <finding>`. The PR body names the finding and the audit date. If an issue already covers it, add `Closes #N`.
-5. Update the ledger: the fixed finding becomes `shipped #PR`. Skips and their reasons go in the report. Do not commit the ledger; it lives outside the repo.
+4. Commit: `fix: nightly quality <YYYY-MM-DD>, <finding>`. The PR body names the finding and carries the scorecard. If an issue already covers it, add `Closes #N`.
 
 ## Report
 
-The scorecard, with the change since the last audit. New findings added to the ledger. The finding fixed and the PR. What you skipped and why.
+The scorecard, with the change since the scorecard in the last quality PR. Tonight's findings, worst first. The finding fixed and the PR. What you skipped and why.

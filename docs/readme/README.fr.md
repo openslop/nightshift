@@ -161,6 +161,7 @@ Chaque job suit les mêmes règles. Elles sont dans [`jobs/_common.md`](../../jo
 - Lire d'abord les fichiers de guide du dépôt. Ils ont le dernier mot.
 - Lire ce que le propriétaire a dit sur les pull requests passées. Apprendre ses goûts.
 - Repartir de zéro chaque nuit. Ne jamais se fier au verdict d'un passage précédent ; seules les décisions du propriétaire comptent.
+- Ne rien garder d'autre que les retours du propriétaire, généralisés en leçons valables pour toute une classe de problème.
 - Ne jamais toucher un fichier qu'une pull request ouverte de quelqu'un d'autre touche.
 - Lancer les vérifications du dépôt. Corriger ce qui casse.
 - Ouvrir une pull request, ou dire pourquoi non. Ne jamais pousser sur la branche principale.

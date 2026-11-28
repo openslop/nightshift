@@ -29,12 +29,17 @@ Put clones, diffs, and notes you throw away in `$TMPDIR`. Never write them to `/
 
 Every run starts from zero, as if no run came before it.
 
-- Read tonight's code yourself, across the whole scope your job names. Never skip a file, a module or a finding because an earlier run called it clean, a no-op, a near-miss, too small, or skipped. That holds for any earlier run: yours, another job's, or the same job last night. It does not matter whether the note sits in a ledger, a memory file, or a PR body.
-- Never write a note that tells a later run what is clean, what to skip, or what to read next. Do not save run notes to your agent's memory. If you find such a note, ignore it.
-- Only two things carry over between runs:
-  - The owner's decisions: closed unmerged PRs, `OWNER`'s review comments, the guide files, and ledger lines that record an owner decision. Such a line must cite the PR, comment or issue where the owner made it.
-  - Work in flight: `shipped #N` and `blocked: PR #N`, so you never redo a fix that has already shipped or is waiting in review.
-- A ledger records owner decisions and shipped work, never your own verdicts. Put a skip and its reason in tonight's report, not in the ledger.
+- Read tonight's code yourself, across the whole scope your job names. Never skip a file, a module or a finding because an earlier run called it clean, a no-op, a near-miss, too small, or skipped. That holds for any earlier run: yours, another job's, or the same job last night.
+- Learn what is in flight from GitHub, not from notes: open PRs (yours and everyone's) and their review threads. Never redo a fix that an open PR already makes.
+- Learn the owner's decisions from GitHub too: closed unmerged PRs and `OWNER`'s comments.
+
+## Memory (never break this)
+
+The only thing any run stores is `$STATE_DIR/lessons.md`, the owner's feedback generalized. Read it before you start. It wins over this file where they disagree.
+
+- Add to it only when the owner's feedback on a PR (a closed unmerged PR, a review comment, a reverted change) teaches something that would apply again.
+- Write the lesson for the class of problem, not the instance: no file names, no PR numbers, no module that is "clean" or "off limits". One or two plain lines. If a lesson already covers it, sharpen that line instead of adding one.
+- Never store anything else: no ledgers, no run logs, no findings lists, no skip lists, no notes in your agent's memory. Findings go in tonight's PR or report.
 
 ## Stay out of other people's way (never break this)
 
