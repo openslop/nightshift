@@ -43,7 +43,7 @@ Every 10 minutes, it also reads any open pull requests and leaves a short review
 
 ### One small job at a time
 
-Fourteen jobs, run one after another. Security, quality, bugs, readability, cleanliness, maintainability, performance, conventions, architecture, drift, docs, smoke tests, and issues. Each gets the whole agent for one job and nothing else.
+Fifteen jobs, run one after another. Security, quality, bugs, readability, cleanliness, maintainability, performance, conventions, architecture, drift, docs, smoke tests, issues, and simplify. Each gets the whole agent for one job and nothing else.
 
 [The jobs →](#the-jobs)
 
@@ -154,6 +154,7 @@ Press `c` on any job and the console reopens that night's transcript. Ask the ag
 | `docs`                 | Guide files that say something the code no longer does. Fixes only what is false. |
 | `smoke-tests`          | A few calm tests that check the app still opens. Usually does nothing.     |
 | `issues`               | One small, clear GitHub issue. Leaves the easy ones for new people.        |
+| `simplify`             | A sweep of the whole repo for code nothing needs. Deletes and flattens it. Same behavior. Runs last. |
 | `review`               | Reads open pull requests every 10 minutes. Quiet unless it finds something. |
 | `address`              | Every two hours, fixes the review feedback worth fixing and pushes it to the PR. One PR at a time. |
 
