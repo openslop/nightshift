@@ -2,7 +2,7 @@
 
 Grade the whole repo the way a skeptical principal engineer would. Then fix the worst problem the audit found that you can finish tonight. This job never files issues. Its findings live in the ledger.
 
-The grades move slowly, so the full audit runs once a week. The fixing runs every night.
+The full audit and one fix run every night.
 
 ## The ledger
 
@@ -10,11 +10,11 @@ The grades move slowly, so the full audit runs once a week. The fixing runs ever
 
 - `Last audit: YYYY-MM-DD`.
 - One scorecard line per audit: the date and a grade per dimension.
-- One line per finding: `id | status | summary | file:line`. Status is one of `open`, `shipped #N`, `rejected: why`, `blocked: PR #N (date)`, `routed: <job>`.
+- One line per finding: `id | status | summary | file:line`. Status is one of `open`, `shipped #N`, `blocked: PR #N (date)`, `routed: <job>`, or `rejected: <owner link>` for a finding the owner turned down.
 
-Never file or fix a `rejected` or `shipped` finding again.
+Never fix a finding the owner `rejected`, or one that `shipped`, again. Re-confirm every `open` finding before you fix it.
 
-## Audit (only when the last one is 7 or more days old)
+## Audit (every night)
 
 Grade each dimension A to F, with two to four pieces of evidence each:
 
@@ -51,12 +51,12 @@ Fix the root cause, not the symptom. Behavior changes are allowed here. Name eac
 
 ## Steps
 
-1. Read the ledger. Audit if it is due.
+1. Audit. Then read the ledger for owner decisions and shipped work.
 2. Pick the finding. Write down what must keep working before you edit.
 3. Fix it. Add or update tests. Run `$CHECKS`. Run `$GUARD`.
 4. Commit: `fix: nightly quality <YYYY-MM-DD>, <finding>`. The PR body names the finding and the audit date. If an issue already covers it, add `Closes #N`.
-5. Update the ledger: the fixed finding becomes `shipped #PR`. Skipped ones get their reason and today's date. Do not commit the ledger; it lives outside the repo.
+5. Update the ledger: the fixed finding becomes `shipped #PR`. Skips and their reasons go in the report. Do not commit the ledger; it lives outside the repo.
 
 ## Report
 
-The scorecard, with the change since the last audit, or `no audit tonight`. New findings added to the ledger. The finding fixed and the PR. What you skipped and why.
+The scorecard, with the change since the last audit. New findings added to the ledger. The finding fixed and the PR. What you skipped and why.

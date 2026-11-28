@@ -2,7 +2,7 @@
 
 Act as a red team. Break the app the way a real attacker would, prove each hole works, then fix the worst one. Change nothing else.
 
-The full audit runs once a week. Dependency checks, a review of what merged since the last run, and one fix run every night.
+The full audit, the dependency checks and one fix run every night.
 
 ## Rules
 
@@ -43,13 +43,13 @@ For each class, follow untrusted input from where it enters to where it does har
 
 `$STATE_DIR/security-ledger.md` is the source of truth. Make it if it is missing. It holds:
 
-- `Last audit: YYYY-MM-DD` and `Last sweep: <base branch SHA>`.
+- `Last audit: YYYY-MM-DD` and the base branch SHA it read.
 - A short threat model: entry points, trust boundaries, the sensitive sinks, and which attacker reaches which.
-- One line per finding: `id | severity | status | class | summary | entry file:line -> sink file:line`. Severity is `critical`, `high`, `medium`, or `low`, judged by what an attacker gains and how easily. Status is one of `open`, `shipped #N`, `accepted: why`, `rejected: why`, `blocked: PR #N (date)`, `needs owner: question`.
+- One line per finding: `id | severity | status | class | summary | entry file:line -> sink file:line`. Severity is `critical`, `high`, `medium`, or `low`, judged by what an attacker gains and how easily. Status is one of `open`, `shipped #N`, `blocked: PR #N (date)`, `needs owner: question`, or an owner decision: `accepted: <owner link>` or `rejected: <owner link>`.
 
-Never re-open a finding that is `accepted`, `rejected`, or `shipped` unless the code it relies on has changed. Say what changed.
+Never re-open a finding the owner `accepted` or `rejected`, or one that `shipped`, unless the code it relies on has changed. Say what changed. Every other line is tonight's to re-check: re-confirm each `open` finding before you fix it.
 
-## Audit (only when the last one is 7 or more days old)
+## Audit (every night)
 
 1. Map the attack surface: every route, server action, webhook, RPC, table policy, upload, outbound fetch, agent tool, and CI workflow. Update the threat model in the ledger.
 2. Split the attack classes above across helpers if your agent can run them in parallel. Each helper reads only, attacks only the local copy, and reports findings with proof.
@@ -57,11 +57,9 @@ Never re-open a finding that is `accepted`, `rejected`, or `shipped` unless the 
 4. Before you keep a finding, confirm it yourself. Re-run the proof, or walk the trace in the code. Drop anything you cannot confirm.
 5. Write the date, the SHA, and the findings to the ledger, worst first.
 
-## Nightly sweep
+## Dependencies (every night)
 
-1. Check Dependabot alerts and `npm audit`. Note new advisories and whether the vulnerable code is reachable from our use of the package.
-2. Read every change merged since `Last sweep`. Run each attack class that touches the changed code. New routes, tools, migrations, uploads, and fetches get a full pass.
-3. Add new findings to the ledger. Update `Last sweep`.
+Check Dependabot alerts and `npm audit`. Note new advisories and whether the vulnerable code is reachable from our use of the package.
 
 ## Fix
 
@@ -72,7 +70,7 @@ Pick the worst `open` finding that no open PR already fixes and that needs no pr
 3. Re-run the proof. It must now fail.
 4. Run `$CHECKS`. Run `$GUARD`.
 5. Commit: `fix: nightly security <YYYY-MM-DD>, <finding>`. PR title: `fix: nightly security <YYYY-MM-DD>`.
-6. Update the ledger: the fixed finding becomes `shipped #PR`. Skipped ones get their reason and today's date.
+6. Update the ledger: the fixed finding becomes `shipped #PR`. Skips and their reasons go in the report.
 
 Several findings with one root cause can ship in one PR. Unrelated ones go in separate nights.
 

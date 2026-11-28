@@ -2,7 +2,7 @@
 
 Find places where the repo says one thing and does another. A rule lives in code. Something else restates it: a prompt sent to a model, a tool description, an estimate that copies the real logic, a doc comment, a list typed out by hand. When the code changes, the copy does not. Then a model, a person or another part of the code acts on a rule that no longer exists.
 
-The full audit runs once a week. A fix runs every night.
+The full audit and one fix run every night.
 
 ## What counts
 
@@ -19,11 +19,11 @@ Guide files (`README.md`, `AGENTS.md` and the like) belong to the `docs` job. Wr
 `$STATE_DIR/drift-ledger.md` is the source of truth. Make it if it is missing. It holds:
 
 - `Last audit: YYYY-MM-DD`.
-- One line per finding: `id | status | summary | claim file:line | truth file:line`. Status is one of `open`, `shipped #N`, `intended: why`, `rejected: why`, `blocked: PR #N (date)`, `routed: <job>`, `needs owner: question`.
+- One line per finding: `id | status | summary | claim file:line | truth file:line`. Status is one of `open`, `shipped #N`, `blocked: PR #N (date)`, `routed: <job>`, `needs owner: question`, or an owner decision: `intended: <owner link>` or `rejected: <owner link>`.
 
-Never fix a finding that is `intended`, `rejected` or `shipped`.
+Never fix a finding the owner called `intended` or `rejected`, or one that `shipped`. Re-confirm every `open` finding before you fix it.
 
-## Audit (only when the last one is 7 or more days old)
+## Audit (every night)
 
 1. Split the search: text sent to models, code that mirrors code, comments and hand-typed lists. If your agent can run helpers in parallel, give each one a part. Each helper reads only and reports.
 2. For every claim, find the code that makes it true or false. When you can, run the real function on a small input and compare it to what the copy says.
@@ -46,12 +46,12 @@ Several findings with one root cause can ship in one PR. Unrelated ones go in se
 
 ## Steps
 
-1. Read the ledger. Audit if it is due.
+1. Audit. Then read the ledger for owner decisions and shipped work.
 2. Pick the finding. Write down what must keep working before you edit.
 3. Fix it. Add or update tests. Run `$CHECKS`. Run `$GUARD`.
 4. Commit: `fix: nightly drift <YYYY-MM-DD>, <finding>`. The PR body names each claim, what was true, and how the copy now stays true.
-5. Update the ledger: the fixed finding becomes `shipped #PR`. Skipped ones get their reason and today's date. Do not commit the ledger; it lives outside the repo.
+5. Update the ledger: the fixed finding becomes `shipped #PR`. Skips and their reasons go in the report. Do not commit the ledger; it lives outside the repo.
 
 ## Report
 
-The audit summary, or `no audit tonight`. New findings added to the ledger. The finding fixed and the PR. What you skipped and why.
+The audit summary. New findings added to the ledger. The finding fixed and the PR. What you skipped and why.

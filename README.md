@@ -141,7 +141,7 @@ Press `c` on any job and the console reopens that night's transcript. Ask the ag
 | Job                    | What it looks for                                                          |
 | ---------------------- | -------------------------------------------------------------------------- |
 | `security`             | A red-team audit. Proves each hole works, then fixes the worst one.        |
-| `quality`              | A weekly report card for the whole repo. Fixes the worst problem it found. |
+| `quality`              | A nightly report card for the whole repo. Fixes the worst problem it found. |
 | `bugs`                 | Bugs a user would notice. Only clear ones.                                 |
 | `readability`          | Names that say nothing. Code that takes a second read. Fewer lines, not more. |
 | `cleanliness`          | One tangled module, rebuilt the idiomatic way. Same behavior, same speed. |
@@ -162,6 +162,7 @@ Every job follows the same rules. They are in [`jobs/_common.md`](jobs/_common.m
 
 - Read the repo's own guide files first. They win.
 - Read what the owner said on past pull requests. Learn their taste.
+- Start fresh every night. Never trust an earlier run's verdict; only the owner's decisions carry over.
 - Never touch a file that someone else's open pull request touches.
 - Run the repo's checks. Fix what breaks.
 - Open a pull request, or say why not. Never push to the main branch.
