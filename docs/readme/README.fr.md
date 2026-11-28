@@ -153,7 +153,8 @@ Appuyez sur `c` sur n'importe quel job et la console rouvre la transcription de 
 | `smoke-tests`          | Quelques tests calmes qui vérifient que l'app s'ouvre encore. Souvent ne fait rien. |
 | `issues`               | Une petite issue GitHub claire. Laisse les faciles aux nouveaux.                    |
 | `simplify`             | Un passage sur tout le repo pour le code dont rien n'a besoin. Il le supprime et l'aplatit. Même comportement. Passe en dernier. |
-| `review`               | Lit les pull requests ouvertes toutes les deux heures. Silencieux sauf s'il trouve. |
+| `review`               | Lit les pull requests ouvertes toutes les 10 minutes. Silencieux sauf s'il trouve. |
+| `address`              | Toutes les deux heures, corrige les retours de revue qui valent la peine et les pousse sur la PR. Une PR à la fois. |
 
 Chaque job suit les mêmes règles. Elles sont dans [`jobs/_common.md`](../../jobs/_common.md). En bref :
 
