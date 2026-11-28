@@ -17,7 +17,7 @@ Make the code easier to read without changing what it does. Better names. Simple
 ## Steps
 
 1. Read the guide files. If the repo has naming rules, they win.
-2. Pick one area: a folder or a few related files. Read them like a new teammate would. Note every place you had to stop and think, and every file name that breaks the repo's style.
+2. Read the whole codebase like a new teammate would. Then pick one area to fix: a folder or a few related files. Note every place you had to stop and think, and every file name that breaks the repo's style.
 3. Fix those places. Run the repo's formatter if it has one.
 4. Check `git diff --shortstat`. If more lines were added than removed, cut back until that is not so.
 5. Run `$CHECKS`.
