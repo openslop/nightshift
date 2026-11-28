@@ -36,19 +36,17 @@ Unlike `cleanliness`, this is a sweep of many small cuts across the repo, not on
 - Respect lint rules that need the "extra" code. A ref kept next to state, a guard TypeScript needs to narrow, an `export` a test imports. If a check fails after a cut, put the code back. Do not fight the check.
 - Do not delete code just because it is unused today when it is kept on purpose (see `_common.md`).
 - Leave public APIs alone: library exports, API fields, CLI flags, environment names.
-- Read `$STATE_DIR/simplify-ledger.md` first if it exists. It lists only the owner's decisions. Never re-propose a cut the owner turned down or asked to keep.
 
 ## Steps
 
 1. Read the guide files. List the repo's source folders and split them into five or six areas of about equal size.
 2. Review each area. If your agent can run helpers in parallel, give each area its own read-only reviewer with this job's rules, and have it return a ranked list: file and line, the change, why behavior is unchanged, and the line delta. Otherwise go area by area yourself.
-3. Check every candidate yourself. Drop the ones that change behavior, add abstraction, save nothing, or the owner turned down.
+3. Check every candidate yourself. Drop the ones that change behavior, add abstraction, save nothing, or the owner turned down (on GitHub or in `lessons.md`).
 4. Apply the rest. If helpers apply them in parallel, give each one only its own files.
 5. Run `$CHECKS`. Fix every failure. Revert a cut rather than bend a check.
 6. Re-read the whole diff once more against the extensibility rule. Revert any cut that fails it.
 7. Run the repo's own review and simplify commands on the diff and apply what holds up.
-8. Add to `$STATE_DIR/simplify-ledger.md` only owner decisions, each with its link. Skips and their reasons go in the report.
-9. Commit: `refactor: nightly simplify sweep`. PR title: `refactor: nightly simplify <YYYY-MM-DD>`. Group the PR body by area.
+8. Commit: `refactor: nightly simplify sweep`. PR title: `refactor: nightly simplify <YYYY-MM-DD>`. Group the PR body by area.
 
 ## Report
 

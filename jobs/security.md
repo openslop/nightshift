@@ -39,42 +39,31 @@ For each class, follow untrusted input from where it enters to where it does har
 11. **Headers and browser policy.** CSP, `frame-ancestors`, HSTS, `X-Content-Type-Options`, CORS with credentials or a reflected origin, `postMessage` without an origin check.
 12. **Supply chain.** Dependabot alerts and `npm audit` (or the repo's equivalent), install scripts, unpinned GitHub Actions, `pull_request_target` workflows, CI secrets exposed to fork PRs.
 
-## The ledger
-
-`$STATE_DIR/security-ledger.md` is the source of truth. Make it if it is missing. It holds:
-
-- `Last audit: YYYY-MM-DD` and the base branch SHA it read.
-- A short threat model: entry points, trust boundaries, the sensitive sinks, and which attacker reaches which.
-- One line per finding: `id | severity | status | class | summary | entry file:line -> sink file:line`. Severity is `critical`, `high`, `medium`, or `low`, judged by what an attacker gains and how easily. Status is one of `open`, `shipped #N`, `blocked: PR #N (date)`, `needs owner: question`, or an owner decision: `accepted: <owner link>` or `rejected: <owner link>`.
-
-Never re-open a finding the owner `accepted` or `rejected`, or one that `shipped`, unless the code it relies on has changed. Say what changed. Every other line is tonight's to re-check: re-confirm each `open` finding before you fix it.
-
 ## Audit (every night)
 
-1. Map the attack surface: every route, server action, webhook, RPC, table policy, upload, outbound fetch, agent tool, and CI workflow. Update the threat model in the ledger.
+1. Map the attack surface: every route, server action, webhook, RPC, table policy, upload, outbound fetch, agent tool, and CI workflow. Write tonight's threat model: entry points, trust boundaries, sensitive sinks, and which attacker reaches which.
 2. Split the attack classes above across helpers if your agent can run them in parallel. Each helper reads only, attacks only the local copy, and reports findings with proof.
 3. Chain findings. A low here plus a low there can be a high: a stored XSS plus a missing CSRF check, a prompt injection plus an agent tool that fetches URLs.
 4. Before you keep a finding, confirm it yourself. Re-run the proof, or walk the trace in the code. Drop anything you cannot confirm.
-5. Write the date, the SHA, and the findings to the ledger, worst first.
+5. Rank the findings worst first. Severity is `critical`, `high`, `medium`, or `low`, judged by what an attacker gains and how easily. Skip any the owner already turned down on GitHub or in `lessons.md`, unless the code it relied on has changed.
 
 ## Dependencies (every night)
 
 Read every open Dependabot alert (`gh api repos/$REPO_SLUG/dependabot/alerts?state=open`) and `npm audit`. Reachability decides severity, never whether to act: an unreachable advisory is still a vulnerable version in the tree.
 
 - Every alert with a safe upgrade gets fixed tonight, in one dependency PR: bump to the patched version (a direct dependency, a parent that pulls in the fix, or an `overrides` entry), run `$CHECKS`, and list each alert number in the PR body. Do this in addition to the one finding you fix below.
-- An alert with no safe upgrade (a major bump, a breaking parent, a deploy step) becomes a `needs owner:` line that says exactly what the upgrade needs. If an issue tracks it, check whether its blocker is gone and say so.
-- Only the owner dismisses an alert. Never mark one `accepted` yourself.
+- An alert with no safe upgrade (a major bump, a breaking parent, a deploy step) goes in the report as a question for the owner that says exactly what the upgrade needs. If an issue tracks it, check whether its blocker is gone and say so.
+- Only the owner dismisses an alert. Never write one off yourself.
 
 ## Fix
 
-Pick the worst `open` finding that no open PR already fixes and that needs no product decision.
+Pick tonight's worst finding that no open PR already fixes and that needs no product decision.
 
 1. Fix the root cause at the boundary: validate and authorize once where input enters, encode where it leaves. Do not patch one call site when the same hole is open at others.
 2. Add a test that runs the attack and fails without the fix.
 3. Re-run the proof. It must now fail.
 4. Run `$CHECKS`. Run `$GUARD`.
 5. Commit: `fix: nightly security <YYYY-MM-DD>, <finding>`. PR title: `fix: nightly security <YYYY-MM-DD>`.
-6. Update the ledger: the fixed finding becomes `shipped #PR`. Skips and their reasons go in the report.
 
 Several findings with one root cause can ship in one PR. Unrelated ones go in separate nights.
 
@@ -83,13 +72,13 @@ Several findings with one root cause can ship in one PR. Unrelated ones go in se
 PRs and issues on a public repo are public. Before a fix merges, an exploit written there is a gift to an attacker.
 
 - The PR body says what class of hole is closed and how. Keep exploit steps, payloads, and proof scripts out of it.
-- A `critical` or `high` finding you cannot fix tonight goes into a private GitHub security advisory (`gh api repos/$REPO_SLUG/security-advisories`) with the proof, never a public issue. If that fails, keep it in the ledger and name it in the report.
-- Do not commit the ledger or proof scripts. They live outside the repo.
+- A `critical` or `high` finding you cannot fix tonight goes into a private GitHub security advisory (`gh api repos/$REPO_SLUG/security-advisories`) with the proof, never a public issue. If that fails, name it in the report.
+- Do not commit proof scripts. Keep them in `$TMPDIR`.
 
 ## Report
 
-- Audit summary, or `no audit tonight`.
+- The audit summary and threat model.
 - New findings by severity and class, with the attacker who reaches each one.
 - The finding fixed and the PR, or `no change` and why.
-- Dependency advisories: new, fixed, and accepted as unreachable.
+- Dependency alerts: fixed tonight, and the ones that need the owner and why.
 - What you skipped and why.

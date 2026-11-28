@@ -161,6 +161,7 @@ Cada trabajo sigue las mismas reglas. Están en [`jobs/_common.md`](../../jobs/_
 - Lee primero las guías propias del repo. Ellas mandan.
 - Lee lo que dijo el dueño en pull requests pasados. Aprende su gusto.
 - Empieza de cero cada noche. Nunca confía en el veredicto de una corrida anterior; solo cuentan las decisiones del dueño.
+- No guarda nada salvo los comentarios del dueño, generalizados en lecciones para toda una clase de problema.
 - Nunca toca un archivo que toque el pull request abierto de otra persona.
 - Corre las comprobaciones del repo. Arregla lo que se rompa.
 - Abre un pull request, o dice por qué no. Nunca sube a la rama main.

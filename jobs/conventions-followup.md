@@ -4,11 +4,11 @@ The `conventions` job leaves a list called `Flagged, not fixed`. This job works 
 
 ## Inputs, in order
 
-1. The ledger at `$STATE_DIR/conventions-ledger.md`. One line per flag. Status is one of `open`, `shipped #N`, `blocked: PR #N (date)`, `superseded: why`, or `rejected: <owner link>` for a flag the owner turned down. Make the file if it is missing. Never take an owner-`rejected` or `shipped` item again.
-2. The `Flagged, not fixed` sections of past sweep PRs, newest first: `gh pr list --repo $REPO_SLUG --state all --search "nightly conventions sweep in:title" --limit 10 --json number,body`. Add any flag not in the ledger as `open`.
-3. `OWNER`'s comments on the last three follow-up PRs. A closed, unmerged PR becomes `rejected` lines in the ledger.
+1. The `Flagged, not fixed` sections of recent sweep PRs, newest first: `gh pr list --repo $REPO_SLUG --state all --search "nightly conventions sweep in:title" --limit 10 --json number,body`.
+2. `OWNER`'s comments on recent follow-up PRs, and which of them were closed without merging. Drop a flag the owner turned down there or in `lessons.md`.
+3. Open PRs. Drop a flag one of them already fixes.
 
-Check every flag against today's code before you touch it. Mark stale ones `superseded`.
+Check every flag against today's code before you touch it. Drop the ones the code no longer has.
 
 ## What to take
 
@@ -23,9 +23,9 @@ Order:
 
 Skip a flag tonight, and say why in the report, if:
 
-- The fix would conflict with an open PR (`$GUARD` fails). Mark `blocked: PR #N`.
+- The fix would conflict with an open PR (`$GUARD` fails).
 - The fix needs a new dependency, a new layer, a cache or memo shim, or a comment to explain itself.
-- The right answer depends on product intent you cannot read from code, docs, or tests. Mark `needs owner: question`. Do not guess.
+- The right answer depends on product intent you cannot read from code, docs, or tests. Ask the owner in the report. Do not guess.
 - It is only a rename or a re-sort with no real gain. Skip it.
 
 ## How to fix
@@ -40,12 +40,11 @@ Skip a flag tonight, and say why in the report, if:
 
 ## Steps
 
-1. Read the ledger, the sweep PRs, and `OWNER`'s comments.
+1. Read the sweep PRs, `OWNER`'s comments, and the open PRs.
 2. Choose the batch. Write it down, with skip reasons, before you edit.
 3. Fix. Run `$CHECKS`. Run `$GUARD`.
 4. Commit: `refactor: nightly conventions follow-up <YYYY-MM-DD>, <theme>`. Open the PR with the body below.
-5. Update the ledger. Touched flags become `shipped #N`. Skips and their reasons go in the report. Add new flags as `open`. Do not commit the ledger; it lives outside the repo.
-6. If nothing qualifies, update the ledger anyway and report no change.
+5. If nothing qualifies, report no change.
 
 ## PR body
 

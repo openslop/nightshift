@@ -161,6 +161,7 @@ Todo trabalho segue as mesmas regras. Elas estão em [`jobs/_common.md`](../../j
 - Leia primeiro os arquivos de guia do próprio repositório. Eles mandam.
 - Leia o que o dono disse em pull requests antigos. Aprenda o gosto dele.
 - Comece do zero toda noite. Nunca confie no veredito de uma execução anterior; só as decisões do dono valem.
+- Não guarda nada além do feedback do dono, generalizado em lições que valem para toda uma classe de problema.
 - Nunca toque em um arquivo que o pull request aberto de outra pessoa toca.
 - Rode as verificações do repositório. Corrija o que quebrar.
 - Abra um pull request, ou diga por que não. Nunca envie para a branch main.
