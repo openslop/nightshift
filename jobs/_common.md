@@ -36,6 +36,13 @@ Every run starts from zero, as if no run came before it.
   - Work in flight: `shipped #N` and `blocked: PR #N`, so you never redo a fix that has already shipped or is waiting in review.
 - A ledger records owner decisions and shipped work, never your own verdicts. Put a skip and its reason in tonight's report, not in the ledger.
 
+## Read everything, every run (never break this)
+
+- Before you choose what to change, read every tracked file in the repo: `git ls-files`, minus lockfiles, generated files, binaries and vendored code. Source, tests, config, scripts and docs all count. Not a sample, not only recent changes, not only the files you expect to matter.
+- If your agent can run helpers in parallel, split that list into areas so each file goes to exactly one read-only helper, and have each report on every file in its area. Check that their areas add up to the whole list.
+- Your fix can be small and stay in one area. Your reading cannot.
+- Start the report with how many files you read out of how many there are.
+
 ## Stay out of other people's way (never break this)
 
 Your PR must never merge-conflict with an open PR. Touching the same files is fine.

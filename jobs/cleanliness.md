@@ -19,7 +19,7 @@ Unlike `readability`, you may change the design: move code, merge pieces, add a 
 
 - No behavior changes. Errors, caching, and identity guarantees stay exactly as they were.
 - No slower code. If the module is on a hot path, measure the old and new code with the same throwaway benchmark. Put both numbers in the PR. Never commit the benchmark.
-- One module or one call chain a night. Not a sweep. If nothing is clearly tangled, report no change.
+- Fix one module or one call chain a night, chosen after reading everything. If nothing is clearly tangled, report no change.
 - Mechanism lives in a plain module with a small surface: a class or a few functions. Policy lives in the caller that wires it up. Neither knows the other's insides.
 - Reach for the idiom first: the framework's own primitive, a library the repo already uses, a standard term (`intern`, `visit`, `update`). You may add a dependency only when it replaces hand-rolled code and is small and widely used. Say why in the PR.
 - Types tell the truth. Narrow a union to what is really returned. Tell variants apart with a named type guard, not a tag field that duplicates the shape.
@@ -31,7 +31,7 @@ Unlike `readability`, you may change the design: move code, merge pieces, add a 
 
 ## Steps
 
-1. Read the guide files. Find the module a new teammate would take longest to trace. Pick one.
+1. Read the guide files and the whole codebase. Then pick the module a new teammate would take longest to trace.
 2. Before you edit, write down what it must keep doing: each behavior, error, and caching or identity guarantee. Then write the simplest design that does exactly that, who owns policy, and who owns mechanism.
 3. If it is on a hot path, write the throwaway benchmark against the old code and record the numbers.
 4. Refactor. Update callers and tests. Rename a file that no longer fits what it holds.

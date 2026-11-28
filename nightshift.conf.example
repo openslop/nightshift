@@ -23,7 +23,9 @@ JOBS="security quality readability cleanliness maintainability performance conve
 # Nightshift runs this command and adds the job text at the end.
 # Every line turns off "are you sure?" prompts. That is needed. No one is awake to answer.
 # These flags change now and then. If a run fails, check the agent's help and fix the line.
-AGENT="claude -p --dangerously-skip-permissions --max-turns 150"
+# Claude Code, in a fresh, isolated session: the repo's own guide files only, no memory, hooks, MCP servers or plugins.
+# --mcp-config takes many values, so keep another flag after it: the job text is added at the end.
+AGENT="claude -p --model claude-opus-5-5 --effort max --dangerously-skip-permissions --setting-sources project,local --settings $NIGHTSHIFT_DIR/agent-settings.json --strict-mcp-config --mcp-config $NIGHTSHIFT_DIR/no-mcp.json --max-turns 300"
 # AGENT="codex exec --dangerously-bypass-approvals-and-sandbox --skip-git-repo-check"
 # AGENT="agent -p --force"                       # Cursor CLI (older installs: cursor-agent)
 # AGENT="gemini --yolo -p"
@@ -42,16 +44,18 @@ AGENT="claude -p --dangerously-skip-permissions --max-turns 150"
 AGENT_STDIN=0
 
 # The reviewer. Same as AGENT unless you set it.
-# REVIEW_AGENT="claude -p --dangerously-skip-permissions --max-turns 80"
+# REVIEW_AGENT="claude -p --model claude-opus-5-5 --effort max --dangerously-skip-permissions --setting-sources project,local --settings $NIGHTSHIFT_DIR/agent-settings.json --strict-mcp-config --mcp-config $NIGHTSHIFT_DIR/no-mcp.json --max-turns 80"
 
 # The job that addresses review feedback on open PRs. Same as AGENT unless you set it.
-# ADDRESS_AGENT="claude -p --dangerously-skip-permissions --max-turns 150"
+# ADDRESS_# Claude Code, in a fresh, isolated session: the repo's own guide files only, no memory, hooks, MCP servers or plugins.
+# --mcp-config takes many values, so keep another flag after it: the job text is added at the end.
+AGENT="claude -p --model claude-opus-5-5 --effort max --dangerously-skip-permissions --setting-sources project,local --settings $NIGHTSHIFT_DIR/agent-settings.json --strict-mcp-config --mcp-config $NIGHTSHIFT_DIR/no-mcp.json --max-turns 300"
 
 # Optional. PRs with this label are left alone by the address job.
 # HOLD_LABEL="on hold"
 
 # How long one job may run before it is stopped.
-JOB_TIMEOUT=45m
+JOB_TIMEOUT=60m
 REVIEW_TIMEOUT=55m
 ADDRESS_TIMEOUT=45m
 
