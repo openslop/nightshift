@@ -8,7 +8,7 @@ The full audit, the dependency checks and one fix run every night.
 
 - Attack only your own local copy: the dev server, a local database, and test accounts you make. Never send attack traffic to production, a preview deploy, a third-party API, or a real user's data.
 - A finding counts only with a working proof or a concrete trace from attacker input to the harmful sink, `file:line` by `file:line`. "This might be unsafe" is not a finding.
-- Fix only holes someone could really use. No "just in case" hardening.
+- Fix only holes someone could really use. No "just in case" hardening of code that is not part of the hole.
 - Auth and validation failures must fail loudly. Never keep going with a guess.
 - Never weaken a check, a test, or a security header to make something pass.
 
@@ -59,8 +59,12 @@ Read every open Dependabot alert (`gh api repos/$REPO_SLUG/dependabot/alerts?sta
 
 Pick tonight's worst finding that no open PR already fixes and that needs no product decision.
 
-1. Fix the root cause at the boundary: validate and authorize once where input enters, encode where it leaves. Do not patch one call site when the same hole is open at others.
-2. Add a test that runs the attack and fails without the fix.
+1. Fix the class of hole, not tonight's payload. Make the code secure by design, so no input can do harm:
+   - **Sink.** Make the place where the harm happens safe for any input: parameterized queries, the output context's own encoding (HTML, CSS, URL, shell), `textContent` over `innerHTML`. Usually this is the real fix.
+   - **Boundary.** Parse untrusted input once, where it enters, into the typed shape the code needs, using the stack's own parser (zod, `URL`, the auth library). Check what a value means (its parsed origin and path), not how its text looks.
+   - **Platform.** Where the browser, database or framework can enforce the rule (CSP, row-level policies, `SameSite`), turn it on, so a missed sink still can't do harm.
+   Put each layer in the module that owns it, and use the idiomatic API. Don't bolt a new check onto code that answers a different question. Never block characters, prefixes or patterns tuned to tonight's payload. Before you keep a fix, ask: if the attacker found a different string, would this still hold? If not, it fixes a symptom. Find every other sink of the same kind and fix them in the same PR.
+2. Add a test that runs the attack and fails without the fix. Test the sink with the payload, not just the check that rejects it.
 3. Re-run the proof. It must now fail.
 4. Run `$CHECKS`. Run `$GUARD`.
 5. Commit: `fix: nightly security <YYYY-MM-DD>, <finding>`. PR title: `fix: nightly security <YYYY-MM-DD>`.
