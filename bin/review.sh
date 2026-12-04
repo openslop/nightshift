@@ -39,7 +39,7 @@ TREE SAFETY (hard rule): other jobs share this checkout. Look at PRs only with \
 Review only these PRs: $NEED
 The repo owner is $OWNER. Do not repeat anything they already said on a PR.
 
-Read $NIGHTSHIFT_DIR/review/SKILL.md and follow it exactly.
+Read $NIGHTSHIFT_DIR/review/SKILL.md and follow it exactly. The owner's lessons are in $STATE_DIR/lessons.md.
 End with a short report: PRs reviewed, comments posted, anything skipped and why."
 
 run_agent "$REVIEW_TIMEOUT" "$REVIEW_AGENT" "$PROMPT" "$REVIEW_AGENT_FALLBACK" >>"$LOG" 2>&1

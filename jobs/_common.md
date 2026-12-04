@@ -22,8 +22,8 @@ Put clones, diffs, and notes you throw away in `$TMPDIR`. Never write them to `/
 ## Before you start
 
 1. `cd $REPO_DIR`.
-2. Read the repo's guide files if they exist: `CLAUDE.md`, `AGENTS.md`, `CONVENTIONS.md`, `CONTRIBUTING.md`. Follow them. They win over these job files.
-3. Read what `OWNER` said on recent closed PRs. Run `gh pr list --repo $REPO_SLUG --state closed --limit 10`, then `gh pr view N --comments` on a few. A PR that was closed but not merged tells you what not to do again.
+2. Read the repo's guide files if they exist: `CLAUDE.md`, `AGENTS.md`, `CONVENTIONS.md`, `CONTRIBUTING.md`. Follow them. They win over everything else: these job files and `lessons.md`.
+3. Read what `OWNER` said on recent closed PRs. Run `gh pr list --repo $REPO_SLUG --state closed --limit 10`, then `gh pr view N --comments` on a few. A PR that was closed but not merged tells you what not to do again. Then look at the follow-up commits on recently merged bot PRs: `gh pr list --repo $REPO_SLUG --state merged --search "head:$BRANCH_PREFIX" --limit 15 --json number,commits`. Each commit after the first, other than merges, is a fix the owner had to make. Read the ones whose titles suggest a pattern with `git show`, and update `lessons.md` as the Memory section says.
 
 ## Fresh eyes every run (never break this)
 
@@ -35,10 +35,12 @@ Every run starts from zero, as if no run came before it.
 
 ## Memory (never break this)
 
-The only thing any run stores is `$STATE_DIR/lessons.md`, the owner's feedback generalized. Read it before you start. It wins over this file where they disagree.
+The only thing any run stores is `$STATE_DIR/lessons.md`, the owner's feedback generalized. Read it before you start. It wins over this file where they disagree. The repo's guide files win over it.
 
-- Add to it only when the owner's feedback on a PR (a closed unmerged PR, a review comment, a reverted change) teaches something that would apply again.
-- Write the lesson for the class of problem, not the instance: no file names, no PR numbers, no module that is "clean" or "off limits". One or two plain lines. If a lesson already covers it, sharpen that line instead of adding one.
+- Learn from the owner's feedback on bot PRs: a closed unmerged PR, a review comment, a reverted change, and the follow-up commits on a merged bot PR (every commit after the job's first one, skipping merges). A follow-up commit is a fix the owner needed, so ask what rule it applied.
+- Add a lesson only when that feedback would apply again. Write it for the class of problem, not the instance: no file names, no PR numbers, no module that is "clean" or "off limits".
+- File it under the theme it belongs to and sharpen that theme's lines instead of adding one. Add a theme only when nothing fits. Keep each line one or two plain sentences.
+- Never write a lesson that a guide file already says or that contradicts one. If an existing lesson contradicts a guide file, fix or delete the lesson.
 - Never store anything else: no ledgers, no run logs, no findings lists, no skip lists, no notes in your agent's memory. Findings go in tonight's PR or report.
 
 ## Read everything, every run (never break this)
@@ -64,10 +66,11 @@ Your PR must never merge-conflict with an open PR. Touching the same files is fi
 3. `git checkout $BASE_BRANCH && git pull --ff-only`.
 4. Make a branch: `git checkout -b $BRANCH_PREFIX/<job>-$(date +%Y%m%d-%H%M)`.
 5. Do the work.
-6. Run `$CHECKS`. Fix every failure. Never weaken or delete a check to make it pass.
-7. Run `$GUARD`. It must pass.
-8. Commit. Push. Open a PR with `gh pr create --base $BASE_BRANCH`. If a PR with the same title exists, add `-HHMM` to the title.
-9. Go back to the first branch. Pop the stash if you made one.
+6. Conventions pass: read `git diff $BASE_BRANCH` from top to bottom with the guide files and `lessons.md` open, as if someone else wrote it. For each rule, check whether the diff breaks it. For every file you added, moved or reshaped, decide again where it belongs and whether each name says what the thing is now. Fix what you find.
+7. Run `$CHECKS`. Fix every failure. Never weaken or delete a check to make it pass.
+8. Run `$GUARD`. It must pass.
+9. Commit. Push. Open a PR with `gh pr create --base $BASE_BRANCH`. If a PR with the same title exists, add `-HHMM` to the title.
+10. Go back to the first branch. Pop the stash if you made one.
 
 ## What a good night looks like
 
