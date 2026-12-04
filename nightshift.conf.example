@@ -16,8 +16,8 @@ OWNER=me
 CHECKS="npm run lint && npm run typecheck && npm test"
 
 # The jobs to run each night, in this order. Take out any you do not want.
-# Options: security quality bugs readability cleanliness maintainability performance conventions-followup conventions architecture drift docs smoke-tests issues simplify
-JOBS="security quality readability cleanliness maintainability performance conventions-followup conventions architecture docs smoke-tests issues simplify"
+# Options: security quality bugs readability cleanliness maintainability performance conventions-followup conventions architecture drift docs smoke-tests tests issues simplify
+JOBS="security quality readability cleanliness maintainability performance conventions-followup conventions architecture docs smoke-tests tests issues simplify"
 
 # Your coding agent. Pick one line and remove the # in front.
 # Nightshift runs this command and adds the job text at the end.
