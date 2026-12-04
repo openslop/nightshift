@@ -153,6 +153,7 @@ Press `c` on any job and the console reopens that night's transcript. Ask the ag
 | `drift`                | Prompts, estimates and comments that restate the code and have fallen behind. Fixes one a night. |
 | `docs`                 | Guide files that say something the code no longer does. Fixes only what is false. |
 | `smoke-tests`          | A few calm tests that check the app still opens. Usually does nothing.     |
+| `tests`                | Tests that miss real bugs. Deletes them and covers critical gaps. Proves each with a planted bug. |
 | `issues`               | One small, clear GitHub issue. Leaves the easy ones for new people.        |
 | `simplify`             | A sweep of the whole repo for code nothing needs. Deletes and flattens it. Same behavior. Runs last. |
 | `review`               | Reads open pull requests every 10 minutes. Quiet unless it finds something. |

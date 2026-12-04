@@ -151,6 +151,7 @@ Aperte `c` em qualquer trabalho e o console reabre a transcrição daquela noite
 | `drift`                | Prompts, estimativas e comentários que repetem o código e ficaram para trás. Corrige um por noite. |
 | `docs`                 | Guias que dizem algo que o código não faz mais. Corrige só o que está errado. |
 | `smoke-tests`          | Alguns testes calmos que checam se o app ainda abre. Normalmente não faz nada.     |
+| `tests`                | Testes que não pegam bugs reais. Apaga e cobre as lacunas críticas. Prova cada veredito com um bug plantado. |
 | `issues`               | Uma issue do GitHub pequena e clara. Deixa as fáceis para quem está chegando.      |
 | `simplify`             | Uma varredura do repo inteiro atrás de código que ninguém usa. Apaga e achata. Mesmo comportamento. Roda por último. |
 | `review`               | Lê pull requests abertos a cada 10 minutos. Fica quieto, a não ser que encontre algo. |
