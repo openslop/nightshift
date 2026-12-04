@@ -156,7 +156,7 @@ Press `c` on any job and the console reopens that night's transcript. Ask the ag
 | `issues`               | One small, clear GitHub issue. Leaves the easy ones for new people.        |
 | `simplify`             | A sweep of the whole repo for code nothing needs. Deletes and flattens it. Same behavior. Runs last. |
 | `review`               | Reads open pull requests every 10 minutes. Quiet unless it finds something. |
-| `address`              | Every two hours, fixes the review feedback worth fixing and pushes it to the PR. One PR at a time. |
+| `address`              | Every two hours, merges the latest base branch into conflicting PRs, fixes the review feedback worth fixing and pushes it to the PR. One PR at a time. |
 
 Every job follows the same rules. They are in [`jobs/_common.md`](jobs/_common.md). In short:
 

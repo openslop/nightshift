@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Gives every reviewed open PR a full polish pass (feedback, repo rules, review skills), one PR at a time, in a worktree of its own.
+# Gives every reviewed or conflicting open PR a full polish pass (merge conflicts, feedback, repo rules, review skills) against the latest base branch, one PR at a time, in a worktree of its own.
 set -u
 . "$(dirname "$0")/lib.sh"
 
@@ -23,7 +23,7 @@ flock -s -n 8 || { log "$LOG" "nightly batch is running; will try next tick"; ex
 OWNER_NAME=${REPO_SLUG%/*} NAME=${REPO_SLUG#*/}
 
 QUERY='query($o:String!,$r:String!){repository(owner:$o,name:$r){pullRequests(states:OPEN,first:50){nodes{
-  number headRefName headRefOid isCrossRepository maintainerCanModify
+  number headRefName headRefOid isCrossRepository maintainerCanModify mergeable
   headRepository{nameWithOwner} labels(first:20){nodes{name}}
   reviewThreads(first:100){nodes{isResolved}}
   reviews(last:30){totalCount nodes{body submittedAt}}
@@ -31,7 +31,7 @@ QUERY='query($o:String!,$r:String!){repository(owner:$o,name:$r){pullRequests(st
 OPEN=$(gh api graphql -f query="$QUERY" -f o="$OWNER_NAME" -f r="$NAME" 2>>"$LOG")
 [ -n "$OPEN" ] || { log "$LOG" "ERROR: gh api graphql failed"; exit 1; }
 
-# A reviewed PR needs a pass when its head moved since our last pass, or it got feedback since then.
+# A PR needs a pass when its head moved since our last pass and it conflicts with the base branch or was reviewed, or it got feedback since then.
 NEED=$(python3 -c '
 import json, sys
 prs = json.loads(sys.argv[1])["data"]["repository"]["pullRequests"]["nodes"]
@@ -39,13 +39,16 @@ ledger, hold = json.load(open(sys.argv[2])), sys.argv[3]
 for p in prs:
     if p["isCrossRepository"] and not p["maintainerCanModify"]: continue
     if hold and hold in [l["name"] for l in p["labels"]["nodes"]]: continue
-    if not p["reviews"]["totalCount"] and not p["reviewThreads"]["nodes"]: continue
     last = ledger.get(str(p["number"]), {})
     if isinstance(last, str): last = {"at": last}
+    moved = p["headRefOid"] != last.get("sha")
+    if p["mergeable"] == "CONFLICTING" and moved:
+        print(p["number"], p["headRefName"], p["headRefOid"], p["headRepository"]["nameWithOwner"]); continue
+    if not p["reviews"]["totalCount"] and not p["reviewThreads"]["nodes"]: continue
     unresolved = any(not t["isResolved"] for t in p["reviewThreads"]["nodes"])
     fresh = [r["submittedAt"] for r in p["reviews"]["nodes"]]
     fresh += [c["createdAt"] for c in p["comments"]["nodes"]]
-    if p["headRefOid"] != last.get("sha") or unresolved or any(t > last.get("at", "") for t in fresh):
+    if moved or unresolved or any(t > last.get("at", "") for t in fresh):
         print(p["number"], p["headRefName"], p["headRefOid"], p["headRepository"]["nameWithOwner"])
 ' "$OPEN" "$LEDGER" "$HOLD_LABEL")
 
@@ -66,7 +69,7 @@ echo "$NEED" | while read -r n ref sha head_repo; do
     log "$LOG" "ERROR: could not check out PR #$n; skipped"; continue
   fi
   log "$LOG" "START #$n ($ref at ${sha:0:8})"
-  PROMPT="You are Nightshift, addressing review feedback on a pull request. You run alone. No human is here. Never ask a question.
+  PROMPT="You are Nightshift, bringing a pull request up to date with its base branch and addressing its review feedback. You run alone. No human is here. Never ask a question.
 
 Settings:
 - REPO_SLUG=$REPO_SLUG
