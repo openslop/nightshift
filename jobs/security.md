@@ -59,8 +59,8 @@ Read every open Dependabot alert (`gh api repos/$REPO_SLUG/dependabot/alerts?sta
 
 Pick tonight's worst finding that no open PR already fixes and that needs no product decision.
 
-1. Fix the root cause at the boundary: validate and authorize once where input enters, encode where it leaves. Do not patch one call site when the same hole is open at others.
-2. Add a test that runs the attack and fails without the fix.
+1. Fix the class, not the payload: make the sink safe for any input, parse input at the boundary with the idiomatic parser, and let the platform enforce what it can (CSP, RLS). No checks tuned to tonight's payload. Fix every sink of the same kind.
+2. Add a test that runs the attack against the sink and fails without the fix.
 3. Re-run the proof. It must now fail.
 4. Run `$CHECKS`. Run `$GUARD`.
 5. Commit: `fix: nightly security <YYYY-MM-DD>, <finding>`. PR title: `fix: nightly security <YYYY-MM-DD>`.
