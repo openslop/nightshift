@@ -71,7 +71,7 @@ It only ever opens pull requests. Nothing pushes to main. Nothing merges by itse
 
 ### A reviewer every 10 minutes
 
-A second timer reads your open pull requests and leaves a short review. It is quiet unless it finds something.
+A second timer reads your open pull requests and reviews each diff against your repo's written conventions: bugs, where code lives, names, reuse, leftovers. Every comment quotes a rule, so it stays quiet on taste.
 
 A third timer, every two hours, takes each reviewed pull request in turn, fixes the feedback worth fixing in a worktree of its own, runs your checks and review passes, and pushes back to the pull request's branch. It replies to each comment and resolves it. One pull request at a time.
 
@@ -156,7 +156,7 @@ Press `c` on any job and the console reopens that night's transcript. Ask the ag
 | `tests`                | Tests that miss real bugs. Deletes them and covers critical gaps. Proves each with a planted bug. |
 | `issues`               | One small, clear GitHub issue. Leaves the easy ones for new people.        |
 | `simplify`             | A sweep of the whole repo for code nothing needs. Deletes and flattens it. Same behavior. Runs last. |
-| `review`               | Reads open pull requests every 10 minutes. Quiet unless it finds something. |
+| `review`               | Reviews open pull requests every 10 minutes against your conventions. Every comment quotes a rule. |
 | `address`              | Every two hours, merges the latest base branch into conflicting PRs, fixes the review feedback worth fixing and pushes it to the PR. One PR at a time. |
 
 Every job follows the same rules. They are in [`jobs/_common.md`](jobs/_common.md). In short:
@@ -164,7 +164,7 @@ Every job follows the same rules. They are in [`jobs/_common.md`](jobs/_common.m
 - Read the repo's own guide files first. They win.
 - Read what the owner said on past pull requests. Learn their taste.
 - Start fresh every night. Never trust an earlier run's verdict; only the owner's decisions carry over.
-- Store nothing but the owner's feedback, generalized into lessons that apply to a whole class of problem.
+- Store nothing but the owner's feedback (closed PRs, review comments, and the fixes they push on top of bot PRs), generalized into lessons grouped by theme. The repo's own conventions always win over them.
 - Never touch a file that someone else's open pull request touches.
 - Run the repo's checks. Fix what breaks.
 - Open a pull request, or say why not. Never push to the main branch.
