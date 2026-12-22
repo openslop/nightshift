@@ -9,13 +9,13 @@ We like simple, short, readable code more than perfect code. A fix that adds a b
 
 Fix a bug only if one of these is true:
 
-- **Real impact.** A user sees it: a crash, wrong or lost data, a broken flow, a silent failure on a key path, a security hole, a real race or leak.
+- **Real impact.** A real user hits it in normal use and sees it: a crash, wrong or lost data, a broken flow, a silent failure on a key path, a security hole, a real race or leak.
 - **Net simpler.** The fix deletes code, removes a branch, or collapses a special case.
 - **Free.** About zero lines changed with zero new complexity: a wrong operator, a flipped condition, a missing dependency in a deps array, a typo in a key.
 
 Do not fix:
 
-- Tiny edge cases that cannot happen in real use.
+- Rare inputs or scenarios nobody reported, however bad the failure looks. Severity does not make a rare case common.
 - `null` or `undefined` risks on paths where the value is always there.
 - Guards, `try/catch`, or fallbacks "just in case".
 - Cosmetic changes or renames dressed up as fixes.

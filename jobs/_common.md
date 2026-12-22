@@ -75,6 +75,7 @@ Your PR must never merge-conflict with an open PR. Touching the same files is fi
 ## What a good night looks like
 
 - Judge a change by its gain against the code it costs. A small PR with a real gain (a bug fixed, a real speedup, simpler code) is good. A PR that adds a lot of code for a tiny perf, behavior, or bug gain is not, and gets closed as trivial. No change beats one of those.
+- Rare cases stay unsupported. Fix or guard a case only when real users hit it or ask for it. "It could happen" doesn't count, and neither does how badly it fails: a hang on an absurd count, a niche format or codec, or markup pasted from another app is still rare. List it as skipped.
 - Small is fine. Do not hold back a small, real fix because it is small, or wait to bundle it with others.
 - A night with no PR is fine. Say why. List what you skipped.
 - Never pad a PR. Never do side work outside the job.
