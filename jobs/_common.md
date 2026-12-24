@@ -67,9 +67,9 @@ The runner has already stashed the owner's uncommitted work. It puts that work a
 2. Make a branch: `git checkout -b $BRANCH_PREFIX/<job>-$(date +%Y%m%d-%H%M)`.
 3. Do the work.
 4. Conventions pass: read `git diff $BASE_BRANCH` from top to bottom with the guide files and `lessons.md` open, as if someone else wrote it. For each rule, check whether the diff breaks it. For every file you added, moved or reshaped, decide again where it belongs and whether each name says what the thing is now. Fix what you find.
-5. Run `$CHECKS`. Fix every failure. Never weaken or delete a check to make it pass.
+5. Run `$CHECKS`. Fix every failure. Never weaken or delete a check to make it pass. Commit as soon as they pass, because the time limit can stop you at any moment. If you change anything after that, run them again and amend the commit.
 6. Run `$GUARD`. It must pass.
-7. Commit. Push. Open a PR with `gh pr create --base $BASE_BRANCH`. If a PR with the same title exists, add `-HHMM` to the title.
+7. Push. Open a PR with `gh pr create --base $BASE_BRANCH`. If a PR with the same title exists, add `-HHMM` to the title.
 
 ## What a good night looks like
 

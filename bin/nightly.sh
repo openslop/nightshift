@@ -61,7 +61,10 @@ tidy() {
       branch="$BRANCH_PREFIX/$1-$(date +%Y%m%d-%H%M)-unfinished"
       git checkout -q -b "$branch" ;;
     esac
-    git add -A && git commit -q --no-verify -m "wip: unfinished $1 job" && log "$BLOG" "LEFT  $1: unfinished work committed to $branch"
+    git add -A && git commit -q --no-verify -m "wip: unfinished $1 job"
+  fi
+  if [ "$branch" != "$START" ] && [ -n "$(git log -1 --format=%h HEAD --not --remotes)" ]; then
+    log "$BLOG" "LEFT  $1: work on $branch was never pushed"
   fi
   git checkout -q "$START" || log "$BLOG" "ERROR: could not go back to $START after $1"
 }
@@ -81,7 +84,8 @@ trap 'exit 143' TERM INT HUP
 for job in $JOBS; do
   [ -f "$NIGHTSHIFT_DIR/jobs/$job.md" ] || { log "$BLOG" "no job named $job"; continue; }
   log "$BLOG" "START $job (branch=$(git branch --show-current))"
-  run_agent "$JOB_TIMEOUT" "$AGENT" "$(prompt "$job")" "$AGENT_FALLBACK" >"$RUN_DIR/$job.log" 2>&1
+  limit=JOB_TIMEOUT_$(tr 'a-z-' 'A-Z_' <<<"$job")
+  run_agent "${!limit:-$JOB_TIMEOUT}" "$AGENT" "$(prompt "$job")" "$AGENT_FALLBACK" >"$RUN_DIR/$job.log" 2>&1
   log "$BLOG" "END   $job exit=$?"
   tidy "$job"
 done
