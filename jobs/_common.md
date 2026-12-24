@@ -61,16 +61,15 @@ Your PR must never merge-conflict with an open PR. Touching the same files is fi
 
 ## Git steps
 
-1. Note the current branch: `git branch --show-current`.
-2. Save local work: `git stash --include-untracked`. Remember if a stash was made.
-3. `git checkout $BASE_BRANCH && git pull --ff-only`.
-4. Make a branch: `git checkout -b $BRANCH_PREFIX/<job>-$(date +%Y%m%d-%H%M)`.
-5. Do the work.
-6. Conventions pass: read `git diff $BASE_BRANCH` from top to bottom with the guide files and `lessons.md` open, as if someone else wrote it. For each rule, check whether the diff breaks it. For every file you added, moved or reshaped, decide again where it belongs and whether each name says what the thing is now. Fix what you find.
-7. Run `$CHECKS`. Fix every failure. Never weaken or delete a check to make it pass.
-8. Run `$GUARD`. It must pass.
-9. Commit. Push. Open a PR with `gh pr create --base $BASE_BRANCH`. If a PR with the same title exists, add `-HHMM` to the title.
-10. Go back to the first branch. Pop the stash if you made one.
+The runner has already stashed the owner's uncommitted work. It puts that work and the first branch back when the batch ends. Leave every stash alone.
+
+1. `git checkout $BASE_BRANCH && git pull --ff-only`.
+2. Make a branch: `git checkout -b $BRANCH_PREFIX/<job>-$(date +%Y%m%d-%H%M)`.
+3. Do the work.
+4. Conventions pass: read `git diff $BASE_BRANCH` from top to bottom with the guide files and `lessons.md` open, as if someone else wrote it. For each rule, check whether the diff breaks it. For every file you added, moved or reshaped, decide again where it belongs and whether each name says what the thing is now. Fix what you find.
+5. Run `$CHECKS`. Fix every failure. Never weaken or delete a check to make it pass.
+6. Run `$GUARD`. It must pass.
+7. Commit. Push. Open a PR with `gh pr create --base $BASE_BRANCH`. If a PR with the same title exists, add `-HHMM` to the title.
 
 ## What a good night looks like
 
