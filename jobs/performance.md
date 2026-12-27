@@ -8,7 +8,7 @@ Make the app feel fast where users feel it. Change no behavior.
 - Runtime first, not bundle size. Profile real user actions: typing, dragging, playback, renders.
 - Do not remove a good library just to shave bundle size.
 - Do not rewrite clear library calls as hand-rolled code.
-- Every change needs a measured, real gain. A small change with a real gain is fine. A lot of code for a tiny gain gets closed as trivial.
+- Every change needs a measured gain, felt in something users do often. A small change with a real gain is fine. A lot of code for a tiny gain, or for a rare action, gets closed.
 - No dynamic import churn for a small first-load win when the app is already responsive.
 - Never hide a slow path behind a silent fallback.
 

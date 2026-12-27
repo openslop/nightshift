@@ -11,7 +11,7 @@ The reviewer runs again after you push. Change only what a conflict or a piece o
 ## Steps
 
 1. `cd $WORKTREE`. Read the PR: `gh pr view $PR --repo $REPO_SLUG --json title,body,author,headRefName,baseRefName,files`.
-2. Read the repo's guide files: `CLAUDE.md`, `AGENTS.md`, `CONVENTIONS.md`, `CONTRIBUTING.md`, plus any they point to and any nested ones in folders the PR touches. They win over this page.
+2. Read the repo's guide files: `CLAUDE.md`, `AGENTS.md`, `CONVENTIONS.md`, `CONTRIBUTING.md`, plus any they point to and any nested ones in folders the PR touches. They win over this page, except for the one-round review cap in step 7.
 3. Only if `$CONFLICTS` is `yes`: `git merge --no-edit origin/$BASE_BRANCH`. Resolve every conflict so both sides keep working: keep what the base branch changed and port the PR's intent onto it, not the other way round. Then grep for anything the PR still uses that the base branch renamed or removed, and port it too. Commit the merge. If you can't make both sides work, run `git merge --abort`, say why in one `gh pr comment` unless an earlier one already does, and carry on without the merge.
 4. Gather every piece of feedback, all three places:
    - Inline threads, with their ids and resolved state:
@@ -27,7 +27,7 @@ The reviewer runs again after you push. Change only what a conflict or a piece o
    - **Still true.** Read the current code. The comment may be on a stale diff or already handled.
    - **Correct.** Verify the claim yourself. Reviewers and bots are often wrong. If the reasoning is wrong but a real problem hides under it, fix that problem.
 6. Fix the root cause, not the literal suggestion. Prefer deleting code to adding it. Keep the edits tight. Follow the guide files.
-7. Install deps with the repo's package manager if they are missing. Run `$CHECKS`. Fix every failure. Never weaken a check.
+7. Install deps with the repo's package manager if they are missing. Run `$CHECKS`. Fix every failure. Never weaken a check. If you changed something and the guide files ask for a review before pushing, do one round, even if they allow more. Review only the edits you made in this pass. Fix what holds up, then run `$CHECKS` again.
 8. If you merged or changed something, commit what is left with a short message, then run `$PUSH` exactly. It force-pushes to the PR's branch, and refuses if someone pushed meanwhile. If it refuses, stop and report it. Never push anywhere else.
 9. Close the loop on GitHub, after the push (or with no push, if nothing changed):
    - Reply in every unresolved thread you triaged, one short line: what changed and the SHA, or why you skipped it.
