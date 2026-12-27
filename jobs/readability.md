@@ -12,7 +12,8 @@ Make the code easier to read without changing what it does. Better names. Simple
 - Delete what says nothing. Comments that repeat the code. Empty else branches. A `return` at the end of a void function. A wrapper that only calls one other thing.
 - No new helpers, files, layers, abstractions, comments, or dependencies. Clarity comes from taking away, not adding.
 - Leave alone: generated files, vendored code, test fixtures, and any name that code outside the repo may use. Library exports, API fields, CLI flags, environment names.
-- Keep the diff reviewable in one sitting. Many clear renames in one area beat a sweep across the whole repo.
+- Rename only a name that misleads, makes a reader stop, or breaks the file-name style. A batch of small renames and one-line rewrites costs more review than it saves, and gets closed.
+- Keep the diff reviewable in one sitting and in one area.
 
 ## Steps
 

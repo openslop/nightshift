@@ -24,7 +24,8 @@ If a weak test is the only guard of a critical behavior, rewrite it to meet the 
 - Test through the public interface, the way callers use it. Render a component and act through what a user sees (roles, labels, text), never through state, hooks or internals.
 - One test per behavior, not per function. The name states the behavior a user expects: `refunds the balance when a job fails`, not `handleFailure works`.
 - Real code first, then a fake, then a mock. Mock only slow or external boundaries: network, paid APIs, the clock. Assert on outcomes (return values, stored state, what renders), not on calls.
-- No logic in a test: no loops, branches or computed expectations. Write the expected value out. Clear beats DRY: a reader sees the whole case in the test.
+- No logic in a test: no loops, branches or computed expectations. Write the expected value out, unless the code defines it (a price, a limit, an option list). Then read it from its source or assert the relation.
+- Search for the shared fixtures, render helpers and mocks before you build your own, and use them whole. Set only the fields this test reads. Clear beats DRY for what the test is about, not for its setup.
 - A good test never changes unless the requirement does.
 - Big snapshots are change detectors. Keep a snapshot only when it is small and pins output a user sees.
 
@@ -33,7 +34,7 @@ If a weak test is the only guard of a critical behavior, rewrite it to meet the 
 Every verdict needs a proof, like a security finding.
 
 1. Name the behavior the test guards in one plain sentence.
-2. Break that behavior in the source: delete the line, flip the condition, change the value, swap the field. Try two or three realistic changes.
+2. Break that behavior in the source: delete the line, flip the condition, change the value, swap the field. Try two or three realistic changes. If the test reads a value from its source, don't change that value: break the code that uses it.
 3. Run only that test file. A test you keep or add must fail on each change and pass once you undo it. A test that stays green on every reasonable change to its behavior fails the bar.
 4. Undo every change. The job never changes app code. A real bug you find goes in the report.
 

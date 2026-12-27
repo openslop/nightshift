@@ -22,7 +22,7 @@ Put clones, diffs, and notes you throw away in `$TMPDIR`. Never write them to `/
 ## Before you start
 
 1. `cd $REPO_DIR`.
-2. Read the repo's guide files if they exist: `CLAUDE.md`, `AGENTS.md`, `CONVENTIONS.md`, `CONTRIBUTING.md`. Follow them. They win over everything else: these job files and `lessons.md`.
+2. Read the repo's guide files if they exist: `CLAUDE.md`, `AGENTS.md`, `CONVENTIONS.md`, `CONTRIBUTING.md`. Follow them. They win over everything else: these job files and `lessons.md`. The one exception is the review cap in Git step 6.
 3. Read what `OWNER` said on recent closed PRs. Run `gh pr list --repo $REPO_SLUG --state closed --limit 10`, then `gh pr view N --comments` on a few. A PR that was closed but not merged tells you what not to do again. Then look at the follow-up commits on recently merged bot PRs: `gh pr list --repo $REPO_SLUG --state merged --search "head:$BRANCH_PREFIX" --limit 15 --json number,commits`. Each commit after the first, other than merges, is a fix the owner had to make. Read the ones whose titles suggest a pattern with `git show`, and update `lessons.md` as the Memory section says.
 
 ## Fresh eyes every run (never break this)
@@ -66,10 +66,20 @@ The runner has already stashed the owner's uncommitted work. It puts that work a
 1. `git checkout $BASE_BRANCH && git pull --ff-only`.
 2. Make a branch: `git checkout -b $BRANCH_PREFIX/<job>-$(date +%Y%m%d-%H%M)`.
 3. Do the work.
-4. Conventions pass: read `git diff $BASE_BRANCH` from top to bottom with the guide files and `lessons.md` open, as if someone else wrote it. For each rule, check whether the diff breaks it. For every file you added, moved or reshaped, decide again where it belongs and whether each name says what the thing is now. Fix what you find.
+4. Conventions pass: read `git diff $BASE_BRANCH` from top to bottom with the guide files and `lessons.md` open, as if someone else wrote it. For each rule, check whether the diff breaks it. For every file you added, moved or reshaped, decide again where it belongs and whether each name says what the thing is now. Then ask of each guard, helper, option, type and file you added when it would realistically matter, and delete it if you have no answer. If users will see the change, check it as `Visual changes` below says. Fix what you find.
 5. Run `$CHECKS`. Fix every failure. Never weaken or delete a check to make it pass. Commit as soon as they pass, because the time limit can stop you at any moment. If you change anything after that, run them again and amend the commit.
-6. Run `$GUARD`. It must pass.
-7. Push. Open a PR with `gh pr create --base $BASE_BRANCH`. If a PR with the same title exists, add `-HHMM` to the title.
+6. Get a blind review. Start a fresh helper and give it only the repo path, the diff command, one sentence on what the change is for, and `review/SKILL.md` (in the folder above this file) with `$STATE_DIR/lessons.md`. Don't tell it what you checked. If your agent can't start helpers, do the review yourself from that file. Fix what holds up, then run step 5 again. This is the review the guide files may ask for before a push. Do it at most twice, even if they allow more. If the second review still finds real problems, the design is wrong: simplify it or drop the change.
+7. Run `$GUARD`. It must pass.
+8. Push. Open a PR with `gh pr create --base $BASE_BRANCH`. Unless the job gives its own body, start with the problem in plain words, then what the change does about it. For a bug, say what triggers it, what the user sees and why it happens. For a security hole, say only what class of hole is closed and how, never how to exploit it. If a PR with the same title exists, add `-HHMM` to the title.
+
+## Visual changes
+
+Look at what users will see before you open the PR, in light and dark mode and at a narrow width.
+
+- Use a headless browser, always. A visible one needs permission, and no one is here to give it.
+- Run the app against local data and mocked services. Never touch production data or a paid API.
+- Stop everything you started, child processes and local databases included, and check that it is gone. Stop nothing you didn't start.
+- Say in the PR body what you looked at. If the app won't run, say the change was not checked in a browser.
 
 ## What a good night looks like
 
