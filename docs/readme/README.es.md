@@ -155,7 +155,7 @@ Pulsa `c` en cualquier trabajo y la consola vuelve a abrir la transcripción de 
 | `issues`               | Un issue de GitHub pequeño y claro. Deja los fáciles para gente nueva.     |
 | `simplify`             | Un barrido de todo el repo en busca de código que sobra. Lo borra y lo aplana. Mismo comportamiento. Va al final. |
 | `review`               | Lee los pull requests abiertos cada 10 minutos. Callado a menos que encuentre algo. |
-| `address`              | Cada dos horas, arregla los comentarios de revisión nuevos que vale la pena arreglar en los PR abiertos y los sube al PR. Los PR sin comentarios nuevos se quedan como están. Un PR a la vez. |
+| `address`              | Cada dos horas, resuelve los conflictos de fusión y arregla los comentarios de revisión nuevos que vale la pena arreglar en los PR abiertos, y lo sube al PR. Los PR sin conflictos ni comentarios nuevos se quedan como están. Un PR a la vez. |
 
 Cada trabajo sigue las mismas reglas. Están en [`jobs/_common.md`](../../jobs/_common.md). En resumen:
 

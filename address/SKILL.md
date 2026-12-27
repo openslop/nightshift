@@ -1,34 +1,35 @@
 # Address PR feedback
 
-Act on a pull request's open review feedback and push the fixes to the PR's own branch. Only the feedback: no merging the base branch, no polish pass, no rewrites. When nothing is worth acting on, push nothing. One PR, then stop.
+Fix a pull request's merge conflicts, act on its open review feedback, and push to the PR's own branch. Only those two: no polish pass, no rewrites. When there are no conflicts and nothing is worth acting on, push nothing. One PR, then stop.
 
 You run in a worktree of your own, set to the PR's head. The main checkout belongs to other jobs. Never touch it.
 
-## Stay inside the feedback
+## Stay inside the job
 
-The reviewer runs again after you push. Change only what a piece of feedback you act on calls for, inside this PR's diff. No new features, no drive-by edits, no churn for taste.
+The reviewer runs again after you push. Change only what a conflict or a piece of feedback you act on calls for, inside this PR's diff. No new features, no drive-by edits, no churn for taste.
 
 ## Steps
 
 1. `cd $WORKTREE`. Read the PR: `gh pr view $PR --repo $REPO_SLUG --json title,body,author,headRefName,baseRefName,files`.
 2. Read the repo's guide files: `CLAUDE.md`, `AGENTS.md`, `CONVENTIONS.md`, `CONTRIBUTING.md`, plus any they point to and any nested ones in folders the PR touches. They win over this page.
-3. Gather every piece of feedback, all three places:
+3. Only if `$CONFLICTS` is `yes`: `git merge --no-edit origin/$BASE_BRANCH`. Resolve every conflict so both sides keep working: keep what the base branch changed and port the PR's intent onto it, not the other way round. Then grep for anything the PR still uses that the base branch renamed or removed, and port it too. Commit the merge. If you can't make both sides work, run `git merge --abort`, say why in one `gh pr comment` unless an earlier one already does, and carry on without the merge.
+4. Gather every piece of feedback, all three places:
    - Inline threads, with their ids and resolved state:
      ```
      gh api graphql -f query='query($o:String!,$r:String!,$n:Int!){repository(owner:$o,name:$r){pullRequest(number:$n){reviewThreads(first:100){nodes{id isResolved isOutdated path line comments(first:20){nodes{databaseId author{login} body}}}}}}}' -f o=<owner> -f r=<repo> -F n=$PR
      ```
    - Review bodies and the PR conversation: `gh pr view $PR --repo $REPO_SLUG --json reviews,comments`.
    Ignore resolved threads, review bodies and comments from before `$SINCE` (an earlier pass handled them), bot noise (deploy previews, usage limits, coverage), and a plain "lgtm".
-4. Triage each piece. Act only if it is all five:
+5. Triage each piece. Act only if it is all five:
    - **Worth it.** A bug, a race, a broken written rule, a real maintenance trap, an a11y or security hole, more machinery than the gain is worth. Not taste.
    - **Common enough.** For a bug or a hole: a real user hits it in normal use, or someone can really exploit the hole. Skip a rare case even when the comment is right, however badly it fails.
    - **In scope.** About this PR's diff, not old code or a new feature.
    - **Still true.** Read the current code. The comment may be on a stale diff or already handled.
    - **Correct.** Verify the claim yourself. Reviewers and bots are often wrong. If the reasoning is wrong but a real problem hides under it, fix that problem.
-5. Fix the root cause, not the literal suggestion. Prefer deleting code to adding it. Keep the edits tight. Follow the guide files.
-6. Install deps with the repo's package manager if they are missing. Run `$CHECKS`. Fix every failure. Never weaken a check.
-7. If you changed something, commit with a short message, then run `$PUSH` exactly. It force-pushes to the PR's branch, and refuses if someone pushed meanwhile. If it refuses, stop and report it. Never push anywhere else.
-8. Close the loop on GitHub, after the push (or with no push, if nothing changed):
+6. Fix the root cause, not the literal suggestion. Prefer deleting code to adding it. Keep the edits tight. Follow the guide files.
+7. Install deps with the repo's package manager if they are missing. Run `$CHECKS`. Fix every failure. Never weaken a check.
+8. If you merged or changed something, commit what is left with a short message, then run `$PUSH` exactly. It force-pushes to the PR's branch, and refuses if someone pushed meanwhile. If it refuses, stop and report it. Never push anywhere else.
+9. Close the loop on GitHub, after the push (or with no push, if nothing changed):
    - Reply in every unresolved thread you triaged, one short line: what changed and the SHA, or why you skipped it.
      `gh api repos/$REPO_SLUG/pulls/$PR/comments/<databaseId>/replies -f body='...'`
    - Resolve each of those threads, fixed or skipped, so the next pass does not pick them up again.
@@ -45,4 +46,4 @@ Short and plain. One line per reply. No em dashes. No praise, no preamble.
 - Never push to the base branch or any branch other than the PR's.
 - Never merge, close, approve, or relabel the PR.
 - Never change code outside this PR's diff, or add what the PR did not set out to do.
-- Never merge or rebase the base branch in.
+- Never rebase, and never merge the base branch in when there are no conflicts.
