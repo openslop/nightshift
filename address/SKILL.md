@@ -22,7 +22,7 @@ The reviewer runs again after you push. Change only what a conflict or a piece o
    Ignore resolved threads, review bodies and comments from before `$SINCE` (an earlier pass handled them), bot noise (deploy previews, usage limits, coverage), and a plain "lgtm".
 5. Triage each piece. Act only if it is all five:
    - **Worth it.** A bug, a race, a broken written rule, a real maintenance trap, an a11y or security hole, more machinery than the gain is worth. Not taste.
-   - **Common enough.** For a bug or a hole: a real user hits it in normal use, or someone can really exploit the hole. Skip a rare case even when the comment is right, however badly it fails.
+   - **Likely enough.** A bug can realistically happen, or someone can really exploit the hole. Skip something extremely unlikely even when the comment is right, however badly it would fail.
    - **In scope.** About this PR's diff, not old code or a new feature.
    - **Still true.** Read the current code. The comment may be on a stale diff or already handled.
    - **Correct.** Verify the claim yourself. Reviewers and bots are often wrong. If the reasoning is wrong but a real problem hides under it, fix that problem.
