@@ -116,14 +116,15 @@ function loadNight(dir, date, opts = {}) {
   // A job with no END is running only while it still could be: the newest job of the newest night,
   // batch not done, younger than the job timeout. Otherwise the batch died under it (reboot, kill).
   const newest = [...jobs.values()].reduce((a, j) => (!a || j.start >= a.start ? j : a), null);
-  const limit = (opts.jobLimit || 12 * 3600e3) + 10 * 60e3;
+  const conf = opts.conf || {};
+  const limitOf = (name) => (durationMs(conf["JOB_TIMEOUT_" + name.toUpperCase().replace(/-/g, "_")] || conf.JOB_TIMEOUT) || 12 * 3600e3) + 10 * 60e3;
   const list = [];
   for (const j of jobs.values()) {
     const lf = path.join(dir, j.name + ".log");
     j.log = readText(lf);
     j.prs = [...new Map([...j.log.matchAll(PR_RE)].map((m) => [+m[1], { url: m[0], n: +m[1] }])).values()];
     const ended = j.end != null;
-    const live = !ended && opts.latest && !complete && j === newest && Date.now() - j.start < limit;
+    const live = !ended && opts.latest && !complete && j === newest && Date.now() - j.start < limitOf(j.name);
     j.status = ended || live ? classify(j.log, j.exit, ended) : "stopped";
     j.dur = ended ? j.end - j.start : live ? Date.now() - j.start : Math.max(0, mtime(lf) - j.start);
     j.summary = firstLine(j.log);
@@ -144,8 +145,7 @@ function loadNight(dir, date, opts = {}) {
 function loadNights(stateDir, conf = {}) {
   const runsDir = path.join(stateDir, "runs");
   const dates = listDir(runsDir).filter((n) => /^\d{8}$/.test(n) && isDir(path.join(runsDir, n))).sort().reverse();
-  const jobLimit = durationMs(conf.JOB_TIMEOUT);
-  return dates.map((n, i) => loadNight(path.join(runsDir, n), n, { latest: i === 0, jobLimit }));
+  return dates.map((n, i) => loadNight(path.join(runsDir, n), n, { latest: i === 0, conf }));
 }
 
 function loadReview(stateDir) {

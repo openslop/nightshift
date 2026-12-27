@@ -44,11 +44,50 @@ End with a short report: the PR link, or "no change" and why.
 PROMPT
 }
 
+START=$(git branch --show-current)
+START=${START:-$(git rev-parse HEAD)}
+STASH=
+if [ -n "$(git status --porcelain)" ]; then
+  git stash push -q --include-untracked -m "nightshift $DATE: your uncommitted work" || { log "$BLOG" "ERROR: could not stash your uncommitted work. skipping tonight's batch"; exit 1; }
+  STASH=$(git rev-parse refs/stash)
+fi
+
+# Puts the checkout back on the branch it started on. Work a job left uncommitted, usually because it timed out, is committed to that job's branch.
+tidy() {
+  local branch
+  branch=$(git branch --show-current)
+  if [ -n "$(git status --porcelain)" ]; then
+    case $branch in "$START"|"$BASE_BRANCH"|"")
+      branch="$BRANCH_PREFIX/$1-$(date +%Y%m%d-%H%M)-unfinished"
+      git checkout -q -b "$branch" ;;
+    esac
+    git add -A && git commit -q --no-verify -m "wip: unfinished $1 job"
+  fi
+  if [ "$branch" != "$START" ] && [ -n "$(git log -1 --format=%h HEAD --not --remotes)" ]; then
+    log "$BLOG" "LEFT  $1: work on $branch was never pushed"
+  fi
+  git checkout -q "$START" || log "$BLOG" "ERROR: could not go back to $START after $1"
+}
+
+restore() {
+  tidy "${job:-batch}"
+  [ -n "$STASH" ] || return
+  if git stash apply -q --index "$STASH"; then
+    git stash drop -q "$(git stash list --format='%gd %H' | awk -v s="$STASH" '$2 == s { print $1 }')"
+  else
+    log "$BLOG" "ERROR: could not put your uncommitted work back. It is safe in git stash $STASH"
+  fi
+}
+trap restore EXIT
+trap 'exit 143' TERM INT HUP
+
 for job in $JOBS; do
   [ -f "$NIGHTSHIFT_DIR/jobs/$job.md" ] || { log "$BLOG" "no job named $job"; continue; }
   log "$BLOG" "START $job (branch=$(git branch --show-current))"
-  run_agent "$JOB_TIMEOUT" "$AGENT" "$(prompt "$job")" "$AGENT_FALLBACK" >"$RUN_DIR/$job.log" 2>&1
+  limit=JOB_TIMEOUT_$(tr 'a-z-' 'A-Z_' <<<"$job")
+  run_agent "${!limit:-$JOB_TIMEOUT}" "$AGENT" "$(prompt "$job")" "$AGENT_FALLBACK" >"$RUN_DIR/$job.log" 2>&1
   log "$BLOG" "END   $job exit=$?"
+  tidy "$job"
 done
 
 touch "$DONE"
